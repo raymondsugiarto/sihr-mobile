@@ -1,0 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.config.dart"
+    - "**/*.mocks.dart"
+    - build/**
+    - android/**
+    - ios/**
+  errors:
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    always_use_package_imports: true # MO-ARCH-005
+    avoid_print: true # MO-LOG-001
+    prefer_const_constructors: true
+    prefer_final_locals: true
+    require_trailing_commas: true
+    unawaited_futures: true
+    # MO-STRUCT-006 puts `fake()` factories (faker) on models in lib/, while
+    # MO-CLEAN-003 keeps faker in dev_dependencies. Reported as a rule conflict.
+    depend_on_referenced_packages: false

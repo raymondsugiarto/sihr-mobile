@@ -1,0 +1,358 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "retry": "Try again",
+    "back": "Back"
+  },
+  "nav": {
+    "today": "Today",
+    "attendance": "Attendance",
+    "roster": "Roster",
+    "profile": "Profile"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "company_code": "Use 4-12 letters or numbers",
+    "password_policy": "At least 8 characters with a letter and a number",
+    "passwords_mismatch": "Passwords do not match",
+    "reason_length": "Write at least 3 characters"
+  },
+  "session": {
+    "sign_in": {
+      "brand": "Employee Portal",
+      "title": "Sign in",
+      "subtitle": "Use your company code and work email.",
+      "company_code": "Company code",
+      "email": "Email",
+      "password": "Password",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "submit": "Sign in",
+      "forgot_password": "Forgot password?"
+    },
+    "forgot": {
+      "title": "Reset password",
+      "subtitle": "We will email you a link to set a new password.",
+      "submit": "Send reset link",
+      "success": "If the account exists, a reset link has been sent."
+    },
+    "sign_out": {
+      "action": "Sign out",
+      "title": "Sign out?",
+      "message": "You will need your company code and password to sign in again."
+    }
+  },
+  "attendance": {
+    "clock": {
+      "title": "Today",
+      "greeting_morning": "Good morning",
+      "greeting_afternoon": "Good afternoon",
+      "greeting_evening": "Good evening",
+      "shift_label": "Today's shift",
+      "no_shift": "No shift scheduled",
+      "day_off": "Day off",
+      "clock_in": "Clock in",
+      "clock_out": "Clock out",
+      "done": "Done for today",
+      "clocked_in": "Clock in",
+      "clocked_out": "Clock out",
+      "not_yet": "Not yet",
+      "quick_correction": "Request correction",
+      "quick_roster": "My roster",
+      "success_in": "Clocked in.",
+      "success_out": "Clocked out.",
+      "success_pending": "Recorded and sent for approval.",
+      "location_note": "Your location is read only when you tap the button.",
+      "reason_title": "Reason needed",
+      "reason_message": "You are outside your work location or your GPS signal is weak. Tell your approver why.",
+      "reason_label": "Reason",
+      "reason_submit": "Send"
+    },
+    "search": {
+      "title": "Attendance",
+      "empty": "No attendance in this month.",
+      "late": "Late {}",
+      "early_leave": "Left early {}",
+      "worked": "Worked {}",
+      "missing_clock_out": "No clock out",
+      "corrections": "Correction requests",
+      "request_correction": "Request a correction"
+    },
+    "status": {
+      "present": "Present",
+      "absent": "Absent",
+      "pending_approval": "Pending approval",
+      "scheduled": "Scheduled",
+      "day_off": "Day off",
+      "holiday": "Holiday",
+      "on_leave": "On leave",
+      "no_schedule": "No schedule"
+    }
+  },
+  "approval": {
+    "approved": "Approved",
+    "pending": "Pending",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "event_type": {
+    "clock_in": "Clock in",
+    "clock_out": "Clock out"
+  },
+  "correction": {
+    "search": {
+      "title": "Correction requests",
+      "empty": "No correction requests yet.",
+      "new": "New request",
+      "cancel": "Cancel request",
+      "cancel_title": "Cancel this request?",
+      "cancel_message": "The request is withdrawn and your approver no longer sees it.",
+      "cancelled": "Request cancelled.",
+      "review_note": "Note: {}"
+    },
+    "create": {
+      "title": "Request a correction",
+      "date": "Date",
+      "event_type": "Missing event",
+      "time": "Actual time",
+      "reason": "Reason",
+      "submit": "Send request",
+      "success": "Request sent for approval."
+    }
+  },
+  "roster": {
+    "search": {
+      "title": "Roster",
+      "empty": "Nothing scheduled",
+      "day_off": "Day off",
+      "overnight": "+1 day",
+      "draft": "Draft"
+    }
+  },
+  "profile": {
+    "detail": {
+      "title": "Profile",
+      "employee_number": "Employee ID",
+      "department": "Department",
+      "position": "Position",
+      "manager": "Manager",
+      "work_location": "Work location",
+      "join_date": "Join date",
+      "employment_type": "Employment type",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "emergency_contact": "Emergency contact",
+      "edit": "Edit contact details",
+      "change_password": "Change password",
+      "leave": "Leave",
+      "overtime": "Overtime"
+    },
+    "update": {
+      "title": "Contact details",
+      "phone": "Phone",
+      "address": "Address",
+      "success": "Profile updated."
+    },
+    "password": {
+      "title": "Change password",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "success": "Password changed."
+    },
+    "employment_type": {
+      "permanent": "Permanent",
+      "contract": "Contract",
+      "part_time": "Part-time"
+    }
+  },
+  "errors": {
+    "default": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server. Check your connection.",
+    "session_expired": "Your session has ended. Please sign in again.",
+    "not_an_employee": "This account has no employee profile. Use the web portal.",
+    "location_service_disabled": "Turn on location services to clock in or out.",
+    "location_permission_denied": "Allow location access to clock in or out.",
+    "reason_required": "A reason is required for this clock event.",
+    "too_many_requests": "Too many attempts. Wait a moment and try again.",
+    "internal_error": "The server had a problem. Please try again.",
+    "service_unavailable": "The service is temporarily unavailable.",
+    "leave_overlap": "These dates overlap with another leave request of yours.",
+    "leave_balance_changed": "Your leave balance changed while sending. Refresh and try again, or contact HR.",
+    "leave_insufficient_balance": "Not enough leave balance for these dates.",
+    "leave_no_balance": "No balance is allocated for this leave type this year. Ask HR to allocate it.",
+    "leave_type_unavailable": "This leave type is not available.",
+    "leave_attachment_required": "This leave type requires an attachment.",
+    "leave_attachment_invalid": "The attachment must be a PDF, JPG or PNG file within the size limit.",
+    "leave_no_working_days": "The selected dates have no working days (weekends and holidays are not counted).",
+    "leave_start_too_early": "The start date is too far in the past.",
+    "leave_date_range": "Check the dates: the end cannot be before the start and the range may be too long.",
+    "leave_half_day": "Half days are not allowed for this leave type or date range.",
+    "leave_not_cancellable": "Only pending requests can be cancelled. This request was already reviewed.",
+    "overtime_below_minimum": "This is shorter than the minimum overtime duration. Check the company rules shown on the form.",
+    "overtime_daily_limit": "This would exceed the daily overtime limit, counting your pending and approved overtime that day.",
+    "overtime_monthly_limit": "This would exceed the monthly overtime limit, counting your pending and approved overtime this month.",
+    "overtime_rounds_to_zero": "After rounding, this duration would earn no paid overtime. Make it longer.",
+    "overtime_overlap": "This time overlaps with another overtime request of yours.",
+    "overtime_on_leave": "You have approved leave on this date, so overtime is not possible.",
+    "overtime_overlaps_shift": "Overtime must be outside your scheduled shift. Pick a time before or after it.",
+    "overtime_claim_no_schedule": "There is no published shift for this date, so the claim cannot be checked against attendance. Ask HR to publish the roster.",
+    "overtime_claim_no_clock": "There is no approved clock-in and clock-out for this date. Attendance must show the time worked first (ask for a correction if it is missing).",
+    "overtime_claim_nothing_worked": "Attendance shows no time worked beyond your shift on this date.",
+    "overtime_claim_not_verified": "The claimed time must lie within the time attendance shows you worked beyond your shift.",
+    "overtime_date_window": "This date is outside the allowed window: requests are for today or the coming days, claims for the recent past.",
+    "overtime_not_over": "The claimed time is not over yet. Claim it after it has happened.",
+    "overtime_already_over": "The requested time is already over. File it as a claim instead.",
+    "overtime_not_cancellable": "Only pending requests can be cancelled. This request was already reviewed.",
+    "location_consent_required": "Accept the location consent to clock in or out."
+  },
+  "leave": {
+    "days": "{} day(s)",
+    "search": {
+      "title": "Leave",
+      "balances": "My balances {}",
+      "no_balances": "No leave balance has been allocated yet.",
+      "requests": "My requests",
+      "empty": "No leave requests this month.",
+      "new": "New request",
+      "calendar": "Leave calendar"
+    },
+    "balance": {
+      "remaining": "Remaining",
+      "summary": "Entitlement {} - Used {} - Pending {}"
+    },
+    "create": {
+      "title": "Request leave",
+      "type": "Leave type",
+      "start_date": "From",
+      "end_date": "To",
+      "start_half_day": "Half day on the first day",
+      "end_half_day": "Half day on the last day",
+      "reason": "Reason",
+      "attachment": "Attach a file (PDF, JPG, PNG)",
+      "attachment_required": "This leave type requires an attachment.",
+      "end_before_start": "The end date cannot be before the start date",
+      "submit": "Send request",
+      "success": "Request sent: {} day(s) counted."
+    },
+    "detail": {
+      "title": "Leave request",
+      "period": "Dates",
+      "days": "Days counted",
+      "reason": "Reason",
+      "review_note": "Reviewer note",
+      "cancel_note": "Cancellation note",
+      "breakdown": "Day by day",
+      "download": "Open attachment ({})",
+      "cancel": "Cancel request",
+      "cancel_title": "Cancel this request?",
+      "cancel_message": "The request is withdrawn and your approver no longer sees it.",
+      "cancelled": "Request cancelled.",
+      "saved": "Attachment saved.",
+      "save": "Save",
+      "close": "Close",
+      "preview_failed": "This image cannot be displayed."
+    },
+    "calendar": {
+      "title": "Leave calendar",
+      "empty": "No leave in this month."
+    }
+  },
+  "overtime": {
+    "search": {
+      "title": "Overtime",
+      "summary_title": "Overtime in {}",
+      "approved_count": "Approved requests",
+      "paid_time": "Paid time",
+      "requests": "My requests",
+      "empty": "No overtime this month.",
+      "new": "New overtime"
+    },
+    "source": {
+      "request": "Request",
+      "claim": "Claim"
+    },
+    "tile": {
+      "requested": "Requested {}",
+      "paid": "Paid {}",
+      "next_day": "(next day)"
+    },
+    "create": {
+      "title": "New overtime",
+      "source": "Type",
+      "source_request": "Request",
+      "source_claim": "Claim",
+      "source_request_help": "Request: ask before you work. Pick today or a coming day; your approver decides before the overtime starts.",
+      "source_claim_help": "Claim: report overtime you already worked. It must be backed by your clock-in and clock-out, and the time must already be over.",
+      "work_date": "Date (the day it starts)",
+      "start_time": "Start time",
+      "end_time": "End time",
+      "next_day_hint": "The end is at or before the start, so it counts as the next day.",
+      "end_equals_start": "The end time must differ from the start time",
+      "reason": "Reason",
+      "submit": "Send",
+      "success": "Sent. Paid time after rounding: {}."
+    },
+    "rules": {
+      "title": "Company rules",
+      "hint": "Minimum {} min per entry, up to {} h per day and {} h per month.",
+      "rounding_none": "Paid time is not rounded.",
+      "rounding_down": "Paid time is rounded down to {} min.",
+      "rounding_nearest": "Paid time is rounded to the nearest {} min."
+    },
+    "detail": {
+      "title": "Overtime",
+      "source": "Type",
+      "date": "Date",
+      "time": "Time",
+      "requested": "Requested",
+      "paid": "Paid after rounding",
+      "verified": "Verified by attendance",
+      "reason": "Reason",
+      "review_note": "Reviewer note",
+      "cancel_note": "Cancellation note",
+      "cancel": "Cancel request",
+      "cancel_title": "Cancel this overtime?",
+      "cancel_message": "The request is withdrawn and your approver no longer sees it.",
+      "cancelled": "Overtime cancelled."
+    }
+  },
+  "notification": {
+    "bell": {
+      "label": "Notifications",
+      "label_unread": "Notifications, {count} unread"
+    },
+    "search": {
+      "title": "Notifications",
+      "filter_all": "All",
+      "filter_unread": "Unread",
+      "mark_all": "Mark all as read",
+      "all_read": "All notifications marked as read.",
+      "empty": "You have no notifications yet.",
+      "empty_unread": "You are all caught up."
+    },
+    "tile": {
+      "unread": "Unread"
+    }
+  },
+  "consent": {
+    "location": {
+      "app_bar": "Location consent",
+      "title": "Allow location when you clock in or out",
+      "intro": "Your employer needs to know where you clock in or out. Please read how your location is used.",
+      "point_moment": "Your location is read only at the moment you tap Clock in or Clock out.",
+      "point_foreground": "It is read only while the app is open on screen, never in the background.",
+      "point_no_tracking": "There is no background or continuous tracking of where you are.",
+      "point_no_ads": "Your location is never shared with advertisers and the app has no advertising SDKs.",
+      "policy": "Read the full privacy policy at:",
+      "policy_link": "Privacy policy link, {url}",
+      "accept": "Accept",
+      "decline": "Not now",
+      "decline_note": "If you decline, you can use the app but you cannot clock in or out until you accept."
+    }
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "common": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi",
+    "retry": "Coba lagi",
+    "back": "Kembali"
+  },
+  "nav": {
+    "today": "Hari ini",
+    "attendance": "Kehadiran",
+    "roster": "Jadwal",
+    "profile": "Profil"
+  },
+  "validation": {
+    "required": "Wajib diisi",
+    "email": "Masukkan alamat email yang valid",
+    "company_code": "Gunakan 4-12 huruf atau angka",
+    "password_policy": "Minimal 8 karakter dengan huruf dan angka",
+    "passwords_mismatch": "Kata sandi tidak sama",
+    "reason_length": "Tulis minimal 3 karakter"
+  },
+  "session": {
+    "sign_in": {
+      "brand": "Portal Karyawan",
+      "title": "Masuk",
+      "subtitle": "Gunakan kode perusahaan dan email kerja Anda.",
+      "company_code": "Kode perusahaan",
+      "email": "Email",
+      "password": "Kata sandi",
+      "show_password": "Tampilkan kata sandi",
+      "hide_password": "Sembunyikan kata sandi",
+      "submit": "Masuk",
+      "forgot_password": "Lupa kata sandi?"
+    },
+    "forgot": {
+      "title": "Atur ulang kata sandi",
+      "subtitle": "Kami akan mengirim tautan untuk membuat kata sandi baru.",
+      "submit": "Kirim tautan",
+      "success": "Jika akun terdaftar, tautan sudah dikirim."
+    },
+    "sign_out": {
+      "action": "Keluar",
+      "title": "Keluar?",
+      "message": "Anda perlu kode perusahaan dan kata sandi untuk masuk lagi."
+    }
+  },
+  "attendance": {
+    "clock": {
+      "title": "Hari ini",
+      "greeting_morning": "Selamat pagi",
+      "greeting_afternoon": "Selamat siang",
+      "greeting_evening": "Selamat malam",
+      "shift_label": "Shift hari ini",
+      "no_shift": "Tidak ada shift",
+      "day_off": "Libur",
+      "clock_in": "Absen masuk",
+      "clock_out": "Absen pulang",
+      "done": "Selesai hari ini",
+      "clocked_in": "Masuk",
+      "clocked_out": "Pulang",
+      "not_yet": "Belum",
+      "quick_correction": "Ajukan koreksi",
+      "quick_roster": "Jadwal saya",
+      "success_in": "Absen masuk tercatat.",
+      "success_out": "Absen pulang tercatat.",
+      "success_pending": "Tercatat dan menunggu persetujuan.",
+      "location_note": "Lokasi hanya dibaca saat Anda menekan tombol.",
+      "reason_title": "Alasan diperlukan",
+      "reason_message": "Anda berada di luar lokasi kerja atau sinyal GPS lemah. Jelaskan kepada atasan Anda.",
+      "reason_label": "Alasan",
+      "reason_submit": "Kirim"
+    },
+    "search": {
+      "title": "Kehadiran",
+      "empty": "Belum ada kehadiran bulan ini.",
+      "late": "Terlambat {}",
+      "early_leave": "Pulang cepat {}",
+      "worked": "Bekerja {}",
+      "missing_clock_out": "Belum absen pulang",
+      "corrections": "Pengajuan koreksi",
+      "request_correction": "Ajukan koreksi"
+    },
+    "status": {
+      "present": "Hadir",
+      "absent": "Tidak hadir",
+      "pending_approval": "Menunggu persetujuan",
+      "scheduled": "Terjadwal",
+      "day_off": "Libur",
+      "holiday": "Hari libur",
+      "on_leave": "Cuti",
+      "no_schedule": "Tanpa jadwal"
+    }
+  },
+  "approval": {
+    "approved": "Disetujui",
+    "pending": "Menunggu",
+    "rejected": "Ditolak",
+    "cancelled": "Dibatalkan"
+  },
+  "event_type": {
+    "clock_in": "Absen masuk",
+    "clock_out": "Absen pulang"
+  },
+  "correction": {
+    "search": {
+      "title": "Pengajuan koreksi",
+      "empty": "Belum ada pengajuan koreksi.",
+      "new": "Pengajuan baru",
+      "cancel": "Batalkan pengajuan",
+      "cancel_title": "Batalkan pengajuan ini?",
+      "cancel_message": "Pengajuan ditarik dan tidak lagi terlihat oleh atasan Anda.",
+      "cancelled": "Pengajuan dibatalkan.",
+      "review_note": "Catatan: {}"
+    },
+    "create": {
+      "title": "Ajukan koreksi",
+      "date": "Tanggal",
+      "event_type": "Absen yang terlewat",
+      "time": "Jam sebenarnya",
+      "reason": "Alasan",
+      "submit": "Kirim pengajuan",
+      "success": "Pengajuan dikirim untuk disetujui."
+    }
+  },
+  "roster": {
+    "search": {
+      "title": "Jadwal",
+      "empty": "Tidak ada jadwal",
+      "day_off": "Libur",
+      "overnight": "+1 hari",
+      "draft": "Draf"
+    }
+  },
+  "profile": {
+    "detail": {
+      "title": "Profil",
+      "employee_number": "ID karyawan",
+      "department": "Departemen",
+      "position": "Jabatan",
+      "manager": "Atasan",
+      "work_location": "Lokasi kerja",
+      "join_date": "Tanggal bergabung",
+      "employment_type": "Status kerja",
+      "email": "Email",
+      "phone": "Telepon",
+      "address": "Alamat",
+      "emergency_contact": "Kontak darurat",
+      "edit": "Ubah kontak",
+      "change_password": "Ubah kata sandi",
+      "leave": "Cuti",
+      "overtime": "Lembur"
+    },
+    "update": {
+      "title": "Kontak",
+      "phone": "Telepon",
+      "address": "Alamat",
+      "success": "Profil diperbarui."
+    },
+    "password": {
+      "title": "Ubah kata sandi",
+      "current": "Kata sandi saat ini",
+      "new": "Kata sandi baru",
+      "confirm": "Ulangi kata sandi baru",
+      "success": "Kata sandi diubah."
+    },
+    "employment_type": {
+      "permanent": "Tetap",
+      "contract": "Kontrak",
+      "part_time": "Paruh waktu"
+    }
+  },
+  "errors": {
+    "default": "Terjadi kesalahan. Silakan coba lagi.",
+    "network": "Tidak dapat terhubung ke server. Periksa koneksi Anda.",
+    "session_expired": "Sesi Anda berakhir. Silakan masuk lagi.",
+    "not_an_employee": "Akun ini tidak memiliki profil karyawan. Gunakan portal web.",
+    "location_service_disabled": "Aktifkan layanan lokasi untuk absen.",
+    "location_permission_denied": "Izinkan akses lokasi untuk absen.",
+    "reason_required": "Alasan diperlukan untuk absen ini.",
+    "too_many_requests": "Terlalu banyak percobaan. Tunggu sebentar.",
+    "internal_error": "Server bermasalah. Silakan coba lagi.",
+    "service_unavailable": "Layanan sedang tidak tersedia.",
+    "leave_overlap": "Tanggal ini bertabrakan dengan pengajuan cuti Anda yang lain.",
+    "leave_balance_changed": "Saldo cuti Anda berubah saat mengirim. Muat ulang lalu coba lagi, atau hubungi HR.",
+    "leave_insufficient_balance": "Saldo cuti tidak cukup untuk tanggal ini.",
+    "leave_no_balance": "Belum ada saldo untuk jenis cuti ini tahun ini. Minta HR mengalokasikannya.",
+    "leave_type_unavailable": "Jenis cuti ini tidak tersedia.",
+    "leave_attachment_required": "Jenis cuti ini wajib melampirkan berkas.",
+    "leave_attachment_invalid": "Lampiran harus berkas PDF, JPG atau PNG dalam batas ukuran.",
+    "leave_no_working_days": "Tanggal yang dipilih tidak memiliki hari kerja (akhir pekan dan hari libur tidak dihitung).",
+    "leave_start_too_early": "Tanggal mulai terlalu jauh di masa lalu.",
+    "leave_date_range": "Periksa tanggal: tanggal selesai tidak boleh sebelum mulai dan rentang mungkin terlalu panjang.",
+    "leave_half_day": "Setengah hari tidak diizinkan untuk jenis cuti atau rentang tanggal ini.",
+    "leave_not_cancellable": "Hanya pengajuan yang menunggu yang dapat dibatalkan. Pengajuan ini sudah diperiksa.",
+    "overtime_below_minimum": "Durasi ini kurang dari batas minimum lembur. Lihat aturan perusahaan di formulir.",
+    "overtime_daily_limit": "Ini melebihi batas lembur harian, termasuk lembur Anda yang menunggu dan disetujui pada hari itu.",
+    "overtime_monthly_limit": "Ini melebihi batas lembur bulanan, termasuk lembur Anda yang menunggu dan disetujui bulan ini.",
+    "overtime_rounds_to_zero": "Setelah pembulatan, durasi ini tidak menghasilkan lembur yang dibayar. Perpanjang durasinya.",
+    "overtime_overlap": "Waktu ini bertabrakan dengan pengajuan lembur Anda yang lain.",
+    "overtime_on_leave": "Anda punya cuti yang disetujui pada tanggal ini, sehingga lembur tidak dapat diajukan.",
+    "overtime_overlaps_shift": "Lembur harus di luar jam shift Anda. Pilih waktu sebelum atau sesudahnya.",
+    "overtime_claim_no_schedule": "Tidak ada shift yang dipublikasikan pada tanggal ini, sehingga klaim tidak dapat dicocokkan dengan absensi. Minta HR mempublikasikan roster.",
+    "overtime_claim_no_clock": "Tidak ada absen masuk dan pulang yang disetujui pada tanggal ini. Absensi harus menunjukkan waktu kerja lebih dulu (ajukan koreksi jika kosong).",
+    "overtime_claim_nothing_worked": "Absensi tidak menunjukkan waktu kerja di luar shift Anda pada tanggal ini.",
+    "overtime_claim_not_verified": "Waktu yang diklaim harus berada dalam waktu kerja di luar shift yang tercatat di absensi.",
+    "overtime_date_window": "Tanggal ini di luar rentang yang diizinkan: permintaan untuk hari ini atau mendatang, klaim untuk masa lalu yang dekat.",
+    "overtime_not_over": "Waktu yang diklaim belum selesai. Ajukan klaim setelah waktunya lewat.",
+    "overtime_already_over": "Waktu yang diminta sudah lewat. Ajukan sebagai klaim.",
+    "overtime_not_cancellable": "Hanya pengajuan yang menunggu yang dapat dibatalkan. Pengajuan ini sudah diproses.",
+    "location_consent_required": "Setujui persetujuan lokasi untuk absen masuk atau pulang."
+  },
+  "leave": {
+    "days": "{} hari",
+    "search": {
+      "title": "Cuti",
+      "balances": "Saldo saya {}",
+      "no_balances": "Belum ada saldo cuti yang dialokasikan.",
+      "requests": "Pengajuan saya",
+      "empty": "Tidak ada pengajuan cuti bulan ini.",
+      "new": "Ajukan cuti",
+      "calendar": "Kalender cuti"
+    },
+    "balance": {
+      "remaining": "Sisa",
+      "summary": "Jatah {} - Terpakai {} - Menunggu {}"
+    },
+    "create": {
+      "title": "Ajukan cuti",
+      "type": "Jenis cuti",
+      "start_date": "Dari",
+      "end_date": "Sampai",
+      "start_half_day": "Setengah hari di hari pertama",
+      "end_half_day": "Setengah hari di hari terakhir",
+      "reason": "Alasan",
+      "attachment": "Lampirkan berkas (PDF, JPG, PNG)",
+      "attachment_required": "Jenis cuti ini wajib melampirkan berkas.",
+      "end_before_start": "Tanggal selesai tidak boleh sebelum tanggal mulai",
+      "submit": "Kirim pengajuan",
+      "success": "Pengajuan terkirim: {} hari dihitung."
+    },
+    "detail": {
+      "title": "Pengajuan cuti",
+      "period": "Tanggal",
+      "days": "Hari dihitung",
+      "reason": "Alasan",
+      "review_note": "Catatan pemeriksa",
+      "cancel_note": "Catatan pembatalan",
+      "breakdown": "Per hari",
+      "download": "Buka lampiran ({})",
+      "cancel": "Batalkan pengajuan",
+      "cancel_title": "Batalkan pengajuan ini?",
+      "cancel_message": "Pengajuan ditarik dan atasan Anda tidak lagi melihatnya.",
+      "cancelled": "Pengajuan dibatalkan.",
+      "saved": "Lampiran disimpan.",
+      "save": "Simpan",
+      "close": "Tutup",
+      "preview_failed": "Gambar ini tidak dapat ditampilkan."
+    },
+    "calendar": {
+      "title": "Kalender cuti",
+      "empty": "Tidak ada cuti bulan ini."
+    }
+  },
+  "overtime": {
+    "search": {
+      "title": "Lembur",
+      "summary_title": "Lembur {}",
+      "approved_count": "Pengajuan disetujui",
+      "paid_time": "Waktu dibayar",
+      "requests": "Pengajuan saya",
+      "empty": "Belum ada lembur bulan ini.",
+      "new": "Lembur baru"
+    },
+    "source": {
+      "request": "Permintaan",
+      "claim": "Klaim"
+    },
+    "tile": {
+      "requested": "Diajukan {}",
+      "paid": "Dibayar {}",
+      "next_day": "(hari berikutnya)"
+    },
+    "create": {
+      "title": "Lembur baru",
+      "source": "Jenis",
+      "source_request": "Permintaan",
+      "source_claim": "Klaim",
+      "source_request_help": "Permintaan: minta izin sebelum bekerja. Pilih hari ini atau hari mendatang; atasan memutuskan sebelum lembur dimulai.",
+      "source_claim_help": "Klaim: laporkan lembur yang sudah dikerjakan. Harus sesuai dengan absen masuk dan pulang Anda, dan waktunya sudah lewat.",
+      "work_date": "Tanggal (hari mulai)",
+      "start_time": "Jam mulai",
+      "end_time": "Jam selesai",
+      "next_day_hint": "Jam selesai sama atau sebelum jam mulai, sehingga dihitung hari berikutnya.",
+      "end_equals_start": "Jam selesai harus berbeda dari jam mulai",
+      "reason": "Alasan",
+      "submit": "Kirim",
+      "success": "Terkirim. Waktu dibayar setelah pembulatan: {}."
+    },
+    "rules": {
+      "title": "Aturan perusahaan",
+      "hint": "Minimum {} menit per pengajuan, maksimal {} jam per hari dan {} jam per bulan.",
+      "rounding_none": "Waktu dibayar tidak dibulatkan.",
+      "rounding_down": "Waktu dibayar dibulatkan ke bawah per {} menit.",
+      "rounding_nearest": "Waktu dibayar dibulatkan ke {} menit terdekat."
+    },
+    "detail": {
+      "title": "Lembur",
+      "source": "Jenis",
+      "date": "Tanggal",
+      "time": "Waktu",
+      "requested": "Diajukan",
+      "paid": "Dibayar setelah pembulatan",
+      "verified": "Terverifikasi absensi",
+      "reason": "Alasan",
+      "review_note": "Catatan peninjau",
+      "cancel_note": "Catatan pembatalan",
+      "cancel": "Batalkan pengajuan",
+      "cancel_title": "Batalkan lembur ini?",
+      "cancel_message": "Pengajuan ditarik dan atasan tidak lagi melihatnya.",
+      "cancelled": "Lembur dibatalkan."
+    }
+  },
+  "notification": {
+    "bell": {
+      "label": "Notifikasi",
+      "label_unread": "Notifikasi, {count} belum dibaca"
+    },
+    "search": {
+      "title": "Notifikasi",
+      "filter_all": "Semua",
+      "filter_unread": "Belum dibaca",
+      "mark_all": "Tandai semua sudah dibaca",
+      "all_read": "Semua notifikasi ditandai sudah dibaca.",
+      "empty": "Belum ada notifikasi.",
+      "empty_unread": "Tidak ada notifikasi yang belum dibaca."
+    },
+    "tile": {
+      "unread": "Belum dibaca"
+    }
+  },
+  "consent": {
+    "location": {
+      "app_bar": "Persetujuan lokasi",
+      "title": "Izinkan lokasi saat absen masuk atau pulang",
+      "intro": "Perusahaan perlu mengetahui lokasi Anda saat absen masuk atau pulang. Baca bagaimana lokasi Anda digunakan.",
+      "point_moment": "Lokasi Anda dibaca hanya saat Anda menekan Absen masuk atau Absen pulang.",
+      "point_foreground": "Lokasi hanya dibaca saat aplikasi terbuka di layar, tidak pernah di latar belakang.",
+      "point_no_tracking": "Tidak ada pelacakan lokasi di latar belakang atau terus-menerus.",
+      "point_no_ads": "Lokasi Anda tidak pernah dibagikan kepada pengiklan dan aplikasi ini tidak memakai SDK iklan.",
+      "policy": "Baca kebijakan privasi lengkap di:",
+      "policy_link": "Tautan kebijakan privasi, {url}",
+      "accept": "Setuju",
+      "decline": "Nanti saja",
+      "decline_note": "Jika Anda menolak, Anda tetap dapat memakai aplikasi tetapi tidak dapat absen masuk atau pulang sampai Anda setuju."
+    }
+  }
+}
