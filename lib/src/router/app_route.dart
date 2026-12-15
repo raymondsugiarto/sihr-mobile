@@ -17,6 +17,8 @@ enum AppRoute {
   createOvertime,
   detailOvertime,
   searchNotification,
+  searchPayslip,
+  detailPayslip,
   createConsent,
   detailProfile,
   updateProfile,

@@ -91,6 +91,10 @@ void main() {
         Icons.calendar_month_outlined,
       );
       expect(
+        NotificationTile.iconFor(NotificationType.payslipAvailable),
+        Icons.receipt_long_outlined,
+      );
+      expect(
         NotificationTile.iconFor(NotificationType.accountInvite),
         Icons.notifications_outlined,
       );

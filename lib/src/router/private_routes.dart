@@ -5,6 +5,7 @@ import 'package:hr_mobile/src/router/consent/consent.dart';
 import 'package:hr_mobile/src/router/leave/leave.dart';
 import 'package:hr_mobile/src/router/notification/notification.dart';
 import 'package:hr_mobile/src/router/overtime/overtime.dart';
+import 'package:hr_mobile/src/router/payslip/payslip.dart';
 import 'package:hr_mobile/src/router/profile/profile.dart';
 import 'package:hr_mobile/src/router/roster/roster.dart';
 import 'package:hr_mobile/src/ui/main_shell.dart';
@@ -23,6 +24,7 @@ final List<RouteBase> privateRoutes = [
   ...leaveRoutes,
   ...overtimeRoutes,
   ...notificationRoutes,
+  ...payslipRoutes,
   ...consentRoutes,
   ...profileRoutes,
 ];

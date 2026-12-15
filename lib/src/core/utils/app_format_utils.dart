@@ -51,4 +51,38 @@ abstract final class AppFormatUtils {
     final m = minutes % 60;
     return h > 0 ? '${h}h ${m}m' : '${m}m';
   }
+
+  /// Indonesian rupiah with dot grouping: `Rp 1.234.567` (`-Rp 1.234` when
+  /// negative). Amounts are whole rupiah; the format does not depend on the
+  /// device locale (MO-I18N-002).
+  static String rupiah(int amount) {
+    final digits = amount.abs().toString();
+    final grouped = StringBuffer();
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) {
+        grouped.write('.');
+      }
+      grouped.write(digits[i]);
+    }
+    return '${amount < 0 ? '-' : ''}Rp $grouped';
+  }
+
+  /// Parses an API period `2026-11` as the first day of that month, or null.
+  static DateTime? parsePeriod(String value) {
+    final match = RegExp(r'^(\d{4})-(\d{2})$').firstMatch(value);
+    if (match == null) {
+      return null;
+    }
+    final month = int.parse(match.group(2)!);
+    if (month < 1 || month > 12) {
+      return null;
+    }
+    return DateTime(int.parse(match.group(1)!), month);
+  }
+
+  /// `November 2026` for an API period `2026-11`; the raw value if malformed.
+  static String period(String value, [BuildContext? context]) {
+    final parsed = parsePeriod(value);
+    return parsed == null ? value : monthYear(parsed, context);
+  }
 }

@@ -12,6 +12,7 @@ import 'package:hr_mobile/src/entity/pagination_result.dart';
 import 'package:hr_mobile/src/modules/notification/bloc/notification_bloc.dart';
 import 'package:hr_mobile/src/modules/notification/bloc/notification_event.dart';
 import 'package:hr_mobile/src/modules/notification/enum/notification_type.dart';
+import 'package:hr_mobile/src/modules/notification/model/notification_data_item.dart';
 import 'package:hr_mobile/src/modules/notification/model/notification_filter_req.dart';
 import 'package:hr_mobile/src/modules/notification/model/notification_res.dart';
 import 'package:hr_mobile/src/modules/notification/screen/search_notification_screen.dart';
@@ -89,6 +90,10 @@ void main() {
           AppRoute.searchAttendanceCorrection,
         ])
           GoRoute(path: route.path, builder: (_, _) => Text(route.name)),
+        GoRoute(
+          path: AppRoute.detailPayslip.path,
+          builder: (_, state) => Text('payslip:${state.extra}'),
+        ),
       ],
     );
     await tester.pumpWidget(
@@ -239,7 +244,7 @@ void main() {
         await loaded(tester, page(first, totalPages: 2));
 
         await tester.drag(find.byType(ListView), const Offset(0, -6000));
-        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
         verify(() => bloc.add(any(that: listRequest(2)))).called(1);
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
@@ -305,6 +310,25 @@ void main() {
 
         verify(() => bloc.add(const NotificationEvent.read(id: 'a'))).called(1);
         expect(find.text('searchLeave'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'given [payslip.available notification], when [tapped], then opens the payslip with the data id',
+      (tester) async {
+        await pump(tester);
+        await loaded(
+          tester,
+          page([
+            item('a', 'payslip.available')
+              ..data = NotificationDataItem(id: 'payslip-9'),
+          ]),
+        );
+
+        await tester.tap(find.text('title-a'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('payslip:payslip-9'), findsOneWidget);
       },
     );
 

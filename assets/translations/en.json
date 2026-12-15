@@ -149,7 +149,8 @@
       "edit": "Edit contact details",
       "change_password": "Change password",
       "leave": "Leave",
-      "overtime": "Overtime"
+      "overtime": "Overtime",
+      "payslips": "Payslips"
     },
     "update": {
       "title": "Contact details",
@@ -353,6 +354,38 @@
       "accept": "Accept",
       "decline": "Not now",
       "decline_note": "If you decline, you can use the app but you cannot clock in or out until you accept."
+    }
+  },
+  "payslip": {
+    "search": {
+      "title": "Payslips",
+      "all": "All years",
+      "empty": "You have no payslips yet.",
+      "empty_year": "No payslips for {year}."
+    },
+    "list": {
+      "net": "Take-home pay"
+    },
+    "status": {
+      "approved": "Approved",
+      "locked": "Paid"
+    },
+    "detail": {
+      "title": "Payslip",
+      "net": "Take-home pay",
+      "earnings": "Earnings",
+      "gross": "Gross pay",
+      "deductions": "Deductions",
+      "total_deductions": "Total deductions",
+      "facts": "Working facts",
+      "employed_days": "Days employed",
+      "working_day_basis": "Working day basis",
+      "overtime": "Overtime",
+      "unpaid_leave": "Unpaid leave",
+      "absent": "Absent",
+      "days": "{days} days",
+      "days_of": "{days} of {total} days",
+      "download": "Download PDF"
     }
   }
 }

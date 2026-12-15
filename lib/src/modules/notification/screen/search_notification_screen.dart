@@ -100,7 +100,10 @@ class _SearchNotificationScreenState extends State<SearchNotificationScreen> {
     if (!notification.isRead) {
       bloc.add(NotificationEvent.read(id: notification.id));
     }
-    notificationTargetFor(notification.type)?.open(GoRouter.of(context));
+    notificationTargetFor(
+      notification.type,
+      id: notification.data?.id,
+    )?.open(GoRouter.of(context));
   }
 
   void handleLoaded(PaginationResult<NotificationRes> data, int target) {

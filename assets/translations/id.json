@@ -149,7 +149,8 @@
       "edit": "Ubah kontak",
       "change_password": "Ubah kata sandi",
       "leave": "Cuti",
-      "overtime": "Lembur"
+      "overtime": "Lembur",
+      "payslips": "Slip gaji"
     },
     "update": {
       "title": "Kontak",
@@ -353,6 +354,38 @@
       "accept": "Setuju",
       "decline": "Nanti saja",
       "decline_note": "Jika Anda menolak, Anda tetap dapat memakai aplikasi tetapi tidak dapat absen masuk atau pulang sampai Anda setuju."
+    }
+  },
+  "payslip": {
+    "search": {
+      "title": "Slip gaji",
+      "all": "Semua tahun",
+      "empty": "Belum ada slip gaji.",
+      "empty_year": "Tidak ada slip gaji untuk {year}."
+    },
+    "list": {
+      "net": "Gaji bersih"
+    },
+    "status": {
+      "approved": "Disetujui",
+      "locked": "Dibayarkan"
+    },
+    "detail": {
+      "title": "Slip gaji",
+      "net": "Gaji bersih",
+      "earnings": "Pendapatan",
+      "gross": "Gaji kotor",
+      "deductions": "Potongan",
+      "total_deductions": "Total potongan",
+      "facts": "Data kerja",
+      "employed_days": "Hari bekerja",
+      "working_day_basis": "Basis hari kerja",
+      "overtime": "Lembur",
+      "unpaid_leave": "Cuti tidak dibayar",
+      "absent": "Tidak hadir",
+      "days": "{days} hari",
+      "days_of": "{days} dari {total} hari",
+      "download": "Unduh PDF"
     }
   }
 }

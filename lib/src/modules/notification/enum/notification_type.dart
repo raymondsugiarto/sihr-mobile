@@ -14,7 +14,8 @@ enum NotificationType {
   leaveCancelled('leave.cancelled'),
   overtimeSubmitted('overtime.submitted'),
   overtimeReviewed('overtime.reviewed'),
-  overtimeCancelled('overtime.cancelled');
+  overtimeCancelled('overtime.cancelled'),
+  payslipAvailable('payslip.available');
 
   const NotificationType(this.value);
 

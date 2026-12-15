@@ -31,6 +31,7 @@ class SessionService extends ChangeNotifier {
     'hr.overtime',
     'hr.profile',
     'hr.notification',
+    'hr.payslip',
     'hr.consent',
   ];
 

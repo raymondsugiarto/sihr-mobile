@@ -103,6 +103,13 @@ class _DetailProfileScreenState extends State<DetailProfileScreen> {
             ),
             const SizedBox(height: AppSpacing.sm),
             AppButton(
+              label: 'profile.detail.payslips'.tr(),
+              icon: Icons.receipt_long_outlined,
+              variant: AppButtonVariant.outlined,
+              onPressed: () => context.push(AppRoute.searchPayslip.path),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
               label: 'profile.detail.change_password'.tr(),
               icon: Icons.lock_reset,
               variant: AppButtonVariant.outlined,

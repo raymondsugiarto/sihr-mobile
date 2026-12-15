@@ -39,6 +39,31 @@ void main() {
       },
     );
 
+    test(
+      'given [payslip.available with an id], when [mapped], then opens the detail with the id',
+      () {
+        final target = notificationTargetFor('payslip.available', id: 'p1');
+
+        expect(target?.route, AppRoute.detailPayslip);
+        expect(target?.isTab, isFalse);
+        expect(target?.extra, 'p1');
+      },
+    );
+
+    test(
+      'given [payslip.available without an id], when [mapped], then opens the list',
+      () {
+        expect(
+          notificationTargetFor('payslip.available')?.route,
+          AppRoute.searchPayslip,
+        );
+        expect(
+          notificationTargetFor('payslip.available', id: '')?.route,
+          AppRoute.searchPayslip,
+        );
+      },
+    );
+
     test('given [account, unknown or null type], when [mapped], then null', () {
       expect(notificationTargetFor('account.invite'), isNull);
       expect(notificationTargetFor('account.password_reset'), isNull);
@@ -53,7 +78,8 @@ void main() {
           (t) => notificationTargetFor(t.value) != null,
         );
 
-        expect(routable, hasLength(expected.length));
+        // The payslip type is covered by its own tests above.
+        expect(routable, hasLength(expected.length + 1));
       },
     );
   });
@@ -65,6 +91,10 @@ void main() {
           GoRoute(path: '/', builder: (_, _) => const Text('home')),
           for (final route in [AppRoute.searchLeave, AppRoute.searchRoster])
             GoRoute(path: route.path, builder: (_, _) => Text(route.name)),
+          GoRoute(
+            path: AppRoute.detailPayslip.path,
+            builder: (_, state) => Text('payslip:${state.extra}'),
+          ),
         ],
       );
       await tester.pumpWidget(MaterialApp.router(routerConfig: router));
@@ -93,6 +123,20 @@ void main() {
 
       expect(find.text('searchRoster'), findsOneWidget);
       expect(router.canPop(), isFalse);
+    });
+
+    testWidgets('given [target with extra], when [open], then passes it', (
+      tester,
+    ) async {
+      final router = await pump(tester);
+
+      const NotificationTarget(
+        AppRoute.detailPayslip,
+        extra: 'p1',
+      ).open(router);
+      await tester.pumpAndSettle();
+
+      expect(find.text('payslip:p1'), findsOneWidget);
     });
   });
 }

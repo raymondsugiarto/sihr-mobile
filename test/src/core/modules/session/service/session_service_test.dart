@@ -261,6 +261,7 @@ void main() {
           expect(service.isAuthorizedForPermission('hr.attendance.*'), isTrue);
           expect(service.isAuthorizedForPermission('hr.leave.*'), isTrue);
           expect(service.isAuthorizedForPermission('hr.overtime.*'), isTrue);
+          expect(service.isAuthorizedForPermission('hr.payslip.*'), isTrue);
           expect(service.isAuthorizedForPermission('hr.payroll.*'), isFalse);
         },
       );

@@ -23,6 +23,10 @@ import 'package:hr_mobile/src/core/modules/consent/repository/consent_repository
     as _i703;
 import 'package:hr_mobile/src/core/modules/consent/service/consent_service.dart'
     as _i704;
+import 'package:hr_mobile/src/core/modules/document/service/document_sharer.dart'
+    as _i9101;
+import 'package:hr_mobile/src/core/modules/document/service/platform_document_sharer.dart'
+    as _i9102;
 import 'package:hr_mobile/src/core/modules/location/repository/location_repository.dart'
     as _i15;
 import 'package:hr_mobile/src/core/modules/location/service/location_service.dart'
@@ -102,6 +106,11 @@ import 'package:hr_mobile/src/modules/overtime_summary/repository/overtime_summa
     as _i821;
 import 'package:hr_mobile/src/modules/overtime_summary/service/overtime_summary_service.dart'
     as _i335;
+import 'package:hr_mobile/src/modules/payslip/bloc/payslip_bloc.dart' as _i9103;
+import 'package:hr_mobile/src/modules/payslip/repository/payslip_repository.dart'
+    as _i9104;
+import 'package:hr_mobile/src/modules/payslip/service/payslip_service.dart'
+    as _i9105;
 import 'package:hr_mobile/src/modules/profile/bloc/profile_bloc.dart' as _i184;
 import 'package:hr_mobile/src/modules/profile/repository/profile_repository.dart'
     as _i1043;
@@ -181,6 +190,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i705.DeviceRepository>(
       () => _i705.DeviceRepository(gh<_i361.Dio>(instanceName: 'hr')),
     );
+    gh.singleton<_i9101.DocumentSharer>(() => _i9102.PlatformDocumentSharer());
+    gh.singleton<_i9104.PayslipRepository>(
+      () => _i9104.PayslipRepository(gh<_i361.Dio>(instanceName: 'hr')),
+    );
     gh.singleton<_i710.NotificationRepository>(
       () => _i710.NotificationRepository(gh<_i361.Dio>(instanceName: 'hr')),
     );
@@ -226,6 +239,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i326.SessionService>(),
       ),
     );
+    gh.singleton<_i9105.PayslipService>(
+      () => _i9105.PayslipService(
+        gh<_i9104.PayslipRepository>(),
+        gh<_i9101.DocumentSharer>(),
+      ),
+    );
     gh.singleton<_i711.NotificationService>(
       () => _i711.NotificationService(gh<_i710.NotificationRepository>()),
     );
@@ -238,6 +257,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i701.ConsentBloc>(
       () => _i701.ConsentBloc(gh<_i704.ConsentService>()),
+    );
+    gh.factory<_i9103.PayslipBloc>(
+      () => _i9103.PayslipBloc(gh<_i9105.PayslipService>()),
     );
     gh.factory<_i709.NotificationBloc>(
       () => _i709.NotificationBloc(gh<_i711.NotificationService>()),

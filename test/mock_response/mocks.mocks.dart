@@ -5,17 +5,18 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:async' as _i39;
-import 'dart:typed_data' as _i56;
+import 'dart:async' as _i42;
+import 'dart:typed_data' as _i59;
+import 'dart:ui' as _i95;
 
 import 'package:dio/dio.dart' as _i2;
 import 'package:flutter/foundation.dart' as _i34;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i3;
 import 'package:geolocator/geolocator.dart' as _i9;
 import 'package:hr_mobile/src/core/modules/consent/model/consent_create_req.dart'
-    as _i82;
+    as _i85;
 import 'package:hr_mobile/src/core/modules/consent/model/consent_filter_req.dart'
-    as _i81;
+    as _i84;
 import 'package:hr_mobile/src/core/modules/consent/model/consent_res.dart'
     as _i38;
 import 'package:hr_mobile/src/core/modules/consent/repository/consent_repository.dart'
@@ -23,30 +24,30 @@ import 'package:hr_mobile/src/core/modules/consent/repository/consent_repository
 import 'package:hr_mobile/src/core/modules/consent/repository/consent_repository_local.dart'
     as _i37;
 import 'package:hr_mobile/src/core/modules/consent/service/consent_service.dart'
-    as _i83;
+    as _i86;
+import 'package:hr_mobile/src/core/modules/document/service/document_sharer.dart'
+    as _i40;
 import 'package:hr_mobile/src/core/modules/location/repository/location_repository.dart'
     as _i10;
 import 'package:hr_mobile/src/core/modules/location/service/location_service.dart'
     as _i12;
 import 'package:hr_mobile/src/core/modules/push/model/device_create_req.dart'
-    as _i86;
-import 'package:hr_mobile/src/core/modules/push/model/device_res.dart' as _i85;
+    as _i89;
+import 'package:hr_mobile/src/core/modules/push/model/device_res.dart' as _i88;
 import 'package:hr_mobile/src/core/modules/push/model/device_unregister_req.dart'
-    as _i87;
+    as _i90;
 import 'package:hr_mobile/src/core/modules/push/repository/device_repository.dart'
-    as _i84;
-import 'package:hr_mobile/src/core/modules/push/service/push_token_source.dart'
-    as _i88;
+    as _i87;
 import 'package:hr_mobile/src/core/modules/session/model/password_forgot_req.dart'
-    as _i43;
+    as _i46;
 import 'package:hr_mobile/src/core/modules/session/model/session_create_req.dart'
-    as _i40;
+    as _i43;
 import 'package:hr_mobile/src/core/modules/session/model/session_res.dart'
     as _i8;
 import 'package:hr_mobile/src/core/modules/session/model/token_refresh_req.dart'
-    as _i42;
+    as _i45;
 import 'package:hr_mobile/src/core/modules/session/model/token_res.dart'
-    as _i41;
+    as _i44;
 import 'package:hr_mobile/src/core/modules/session/repository/session_repository.dart'
     as _i6;
 import 'package:hr_mobile/src/core/modules/session/repository/session_repository_local.dart'
@@ -56,114 +57,125 @@ import 'package:hr_mobile/src/core/modules/session/service/session_service.dart'
 import 'package:hr_mobile/src/entity/api_response.dart' as _i4;
 import 'package:hr_mobile/src/entity/pagination_result.dart' as _i15;
 import 'package:hr_mobile/src/modules/attendance/model/attendance_day_filter_req.dart'
-    as _i48;
+    as _i51;
 import 'package:hr_mobile/src/modules/attendance/model/attendance_day_res.dart'
-    as _i47;
+    as _i50;
 import 'package:hr_mobile/src/modules/attendance/model/attendance_event_res.dart'
     as _i14;
-import 'package:hr_mobile/src/modules/attendance/model/clock_req.dart' as _i46;
+import 'package:hr_mobile/src/modules/attendance/model/clock_req.dart' as _i49;
 import 'package:hr_mobile/src/modules/attendance/repository/attendance_repository.dart'
     as _i11;
 import 'package:hr_mobile/src/modules/attendance/service/attendance_service.dart'
-    as _i49;
-import 'package:hr_mobile/src/modules/attendance_correction/model/attendance_correction_create_req.dart'
     as _i52;
+import 'package:hr_mobile/src/modules/attendance_correction/model/attendance_correction_create_req.dart'
+    as _i55;
 import 'package:hr_mobile/src/modules/attendance_correction/model/attendance_correction_filter_req.dart'
-    as _i51;
+    as _i54;
 import 'package:hr_mobile/src/modules/attendance_correction/model/attendance_correction_res.dart'
-    as _i50;
+    as _i53;
 import 'package:hr_mobile/src/modules/attendance_correction/repository/attendance_correction_repository.dart'
     as _i16;
 import 'package:hr_mobile/src/modules/attendance_correction/service/attendance_correction_service.dart'
-    as _i53;
+    as _i56;
 import 'package:hr_mobile/src/modules/leave/model/leave_request_create_req.dart'
-    as _i55;
+    as _i58;
 import 'package:hr_mobile/src/modules/leave/model/leave_request_filter_req.dart'
-    as _i54;
+    as _i57;
 import 'package:hr_mobile/src/modules/leave/model/leave_request_res.dart'
     as _i18;
 import 'package:hr_mobile/src/modules/leave/repository/leave_repository.dart'
     as _i17;
-import 'package:hr_mobile/src/modules/leave/service/leave_service.dart' as _i57;
+import 'package:hr_mobile/src/modules/leave/service/leave_service.dart' as _i60;
 import 'package:hr_mobile/src/modules/leave_balance/model/leave_balance_filter_req.dart'
-    as _i59;
+    as _i62;
 import 'package:hr_mobile/src/modules/leave_balance/model/leave_balance_res.dart'
-    as _i58;
+    as _i61;
 import 'package:hr_mobile/src/modules/leave_balance/repository/leave_balance_repository.dart'
     as _i19;
 import 'package:hr_mobile/src/modules/leave_balance/service/leave_balance_service.dart'
-    as _i60;
+    as _i63;
 import 'package:hr_mobile/src/modules/leave_calendar/model/leave_calendar_filter_req.dart'
-    as _i61;
+    as _i64;
 import 'package:hr_mobile/src/modules/leave_calendar/model/leave_calendar_res.dart'
     as _i21;
 import 'package:hr_mobile/src/modules/leave_calendar/repository/leave_calendar_repository.dart'
     as _i20;
 import 'package:hr_mobile/src/modules/leave_calendar/service/leave_calendar_service.dart'
-    as _i62;
+    as _i65;
 import 'package:hr_mobile/src/modules/leave_type/model/leave_type_filter_req.dart'
-    as _i64;
+    as _i67;
 import 'package:hr_mobile/src/modules/leave_type/model/leave_type_res.dart'
-    as _i63;
+    as _i66;
 import 'package:hr_mobile/src/modules/leave_type/repository/leave_type_repository.dart'
     as _i22;
 import 'package:hr_mobile/src/modules/leave_type/service/leave_type_service.dart'
-    as _i65;
+    as _i68;
 import 'package:hr_mobile/src/modules/notification/model/notification_count_res.dart'
-    as _i78;
+    as _i81;
 import 'package:hr_mobile/src/modules/notification/model/notification_filter_req.dart'
-    as _i77;
+    as _i80;
 import 'package:hr_mobile/src/modules/notification/model/notification_read_all_res.dart'
-    as _i79;
+    as _i82;
 import 'package:hr_mobile/src/modules/notification/model/notification_res.dart'
     as _i35;
 import 'package:hr_mobile/src/modules/notification/repository/notification_repository.dart'
     as _i33;
 import 'package:hr_mobile/src/modules/notification/service/notification_service.dart'
-    as _i80;
+    as _i83;
 import 'package:hr_mobile/src/modules/overtime/model/overtime_request_create_req.dart'
-    as _i67;
+    as _i70;
 import 'package:hr_mobile/src/modules/overtime/model/overtime_request_filter_req.dart'
-    as _i66;
+    as _i69;
 import 'package:hr_mobile/src/modules/overtime/model/overtime_request_res.dart'
     as _i24;
 import 'package:hr_mobile/src/modules/overtime/repository/overtime_repository.dart'
     as _i23;
 import 'package:hr_mobile/src/modules/overtime/service/overtime_service.dart'
-    as _i68;
+    as _i71;
 import 'package:hr_mobile/src/modules/overtime_rule/model/overtime_rule_res.dart'
     as _i26;
 import 'package:hr_mobile/src/modules/overtime_rule/repository/overtime_rule_repository.dart'
     as _i25;
 import 'package:hr_mobile/src/modules/overtime_rule/service/overtime_rule_service.dart'
-    as _i69;
+    as _i72;
 import 'package:hr_mobile/src/modules/overtime_summary/model/overtime_summary_filter_req.dart'
-    as _i70;
+    as _i73;
 import 'package:hr_mobile/src/modules/overtime_summary/model/overtime_summary_res.dart'
     as _i28;
 import 'package:hr_mobile/src/modules/overtime_summary/repository/overtime_summary_repository.dart'
     as _i27;
 import 'package:hr_mobile/src/modules/overtime_summary/service/overtime_summary_service.dart'
-    as _i71;
+    as _i74;
+import 'package:hr_mobile/src/modules/payslip/model/payslip_detail_res.dart'
+    as _i41;
+import 'package:hr_mobile/src/modules/payslip/model/payslip_download_dto.dart'
+    as _i94;
+import 'package:hr_mobile/src/modules/payslip/model/payslip_filter_req.dart'
+    as _i92;
+import 'package:hr_mobile/src/modules/payslip/model/payslip_res.dart' as _i91;
+import 'package:hr_mobile/src/modules/payslip/repository/payslip_repository.dart'
+    as _i39;
+import 'package:hr_mobile/src/modules/payslip/service/payslip_service.dart'
+    as _i93;
 import 'package:hr_mobile/src/modules/profile/model/password_change_req.dart'
-    as _i75;
+    as _i78;
 import 'package:hr_mobile/src/modules/profile/model/profile_res.dart' as _i32;
 import 'package:hr_mobile/src/modules/profile/model/profile_update_req.dart'
-    as _i74;
+    as _i77;
 import 'package:hr_mobile/src/modules/profile/repository/profile_repository.dart'
     as _i31;
 import 'package:hr_mobile/src/modules/profile/service/profile_service.dart'
-    as _i76;
+    as _i79;
 import 'package:hr_mobile/src/modules/roster/model/roster_filter_req.dart'
-    as _i72;
+    as _i75;
 import 'package:hr_mobile/src/modules/roster/model/roster_res.dart' as _i30;
 import 'package:hr_mobile/src/modules/roster/repository/roster_repository.dart'
     as _i29;
 import 'package:hr_mobile/src/modules/roster/service/roster_service.dart'
-    as _i73;
-import 'package:listen/src/listen.dart' as _i45;
+    as _i76;
+import 'package:listen/src/listen.dart' as _i48;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i44;
+import 'package:mockito/src/dummies.dart' as _i47;
 import 'package:shared_preferences/shared_preferences.dart' as _i5;
 
 // ignore_for_file: type=lint
@@ -464,6 +476,24 @@ class _FakeConsentRes_48 extends _i1.SmartFake implements _i38.ConsentRes {
     : super(parent, parentInvocation);
 }
 
+class _FakePayslipRepository_49 extends _i1.SmartFake
+    implements _i39.PayslipRepository {
+  _FakePayslipRepository_49(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeDocumentSharer_50 extends _i1.SmartFake
+    implements _i40.DocumentSharer {
+  _FakeDocumentSharer_50(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakePayslipDetailRes_51 extends _i1.SmartFake
+    implements _i41.PayslipDetailRes {
+  _FakePayslipDetailRes_51(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
 /// A class which mocks [Dio].
 ///
 /// See the documentation for Mockito's code generation for more information.
@@ -538,7 +568,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
   );
 
   @override
-  _i39.Future<_i2.Response<T>> head<T>(
+  _i42.Future<_i2.Response<T>> head<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -556,7 +586,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #cancelToken: cancelToken,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -572,10 +602,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> headUri<T>(
+  _i42.Future<_i2.Response<T>> headUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -587,7 +617,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               [uri],
               {#data: data, #options: options, #cancelToken: cancelToken},
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -598,10 +628,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> get<T>(
+  _i42.Future<_i2.Response<T>> get<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -621,7 +651,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -638,10 +668,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> getUri<T>(
+  _i42.Future<_i2.Response<T>> getUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -659,7 +689,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -675,10 +705,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> post<T>(
+  _i42.Future<_i2.Response<T>> post<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -700,7 +730,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -718,10 +748,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> postUri<T>(
+  _i42.Future<_i2.Response<T>> postUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -741,7 +771,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -758,10 +788,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> put<T>(
+  _i42.Future<_i2.Response<T>> put<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -783,7 +813,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -801,10 +831,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> putUri<T>(
+  _i42.Future<_i2.Response<T>> putUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -824,7 +854,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -841,10 +871,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> patch<T>(
+  _i42.Future<_i2.Response<T>> patch<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -866,7 +896,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -884,10 +914,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> patchUri<T>(
+  _i42.Future<_i2.Response<T>> patchUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -907,7 +937,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -924,10 +954,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> delete<T>(
+  _i42.Future<_i2.Response<T>> delete<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -945,7 +975,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #cancelToken: cancelToken,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -961,10 +991,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> deleteUri<T>(
+  _i42.Future<_i2.Response<T>> deleteUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -976,7 +1006,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               [uri],
               {#data: data, #options: options, #cancelToken: cancelToken},
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -987,10 +1017,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> query<T>(
+  _i42.Future<_i2.Response<T>> query<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -1012,7 +1042,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -1030,10 +1060,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> queryUri<T>(
+  _i42.Future<_i2.Response<T>> queryUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -1053,7 +1083,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -1070,10 +1100,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<dynamic>> download(
+  _i42.Future<_i2.Response<dynamic>> download(
     String? urlPath,
     dynamic savePath, {
     _i2.ProgressCallback? onReceiveProgress,
@@ -1100,7 +1130,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #options: options,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<dynamic>>.value(
+            returnValue: _i42.Future<_i2.Response<dynamic>>.value(
               _FakeResponse_4<dynamic>(
                 this,
                 Invocation.method(
@@ -1120,10 +1150,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<dynamic>>);
+          as _i42.Future<_i2.Response<dynamic>>);
 
   @override
-  _i39.Future<_i2.Response<dynamic>> downloadUri(
+  _i42.Future<_i2.Response<dynamic>> downloadUri(
     Uri? uri,
     dynamic savePath, {
     _i2.ProgressCallback? onReceiveProgress,
@@ -1148,7 +1178,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #options: options,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<dynamic>>.value(
+            returnValue: _i42.Future<_i2.Response<dynamic>>.value(
               _FakeResponse_4<dynamic>(
                 this,
                 Invocation.method(
@@ -1167,10 +1197,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<dynamic>>);
+          as _i42.Future<_i2.Response<dynamic>>);
 
   @override
-  _i39.Future<_i2.Response<T>> request<T>(
+  _i42.Future<_i2.Response<T>> request<T>(
     String? url, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -1192,7 +1222,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -1210,10 +1240,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> requestUri<T>(
+  _i42.Future<_i2.Response<T>> requestUri<T>(
     Uri? uri, {
     Object? data,
     _i2.CancelToken? cancelToken,
@@ -1233,7 +1263,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(
@@ -1250,20 +1280,20 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
-  _i39.Future<_i2.Response<T>> fetch<T>(_i2.RequestOptions? requestOptions) =>
+  _i42.Future<_i2.Response<T>> fetch<T>(_i2.RequestOptions? requestOptions) =>
       (super.noSuchMethod(
             Invocation.method(#fetch, [requestOptions]),
-            returnValue: _i39.Future<_i2.Response<T>>.value(
+            returnValue: _i42.Future<_i2.Response<T>>.value(
               _FakeResponse_4<T>(
                 this,
                 Invocation.method(#fetch, [requestOptions]),
               ),
             ),
           )
-          as _i39.Future<_i2.Response<T>>);
+          as _i42.Future<_i2.Response<T>>);
 
   @override
   _i2.Dio clone({
@@ -1407,7 +1437,7 @@ class MockFlutterSecureStorage extends _i1.Mock
   );
 
   @override
-  _i39.Future<void> write({
+  _i42.Future<void> write({
     required String? key,
     required String? value,
     _i3.AppleOptions? iOptions,
@@ -1428,13 +1458,13 @@ class MockFlutterSecureStorage extends _i1.Mock
               #mOptions: mOptions,
               #wOptions: wOptions,
             }),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<String?> read({
+  _i42.Future<String?> read({
     required String? key,
     _i3.AppleOptions? iOptions,
     _i3.AndroidOptions? aOptions,
@@ -1453,12 +1483,12 @@ class MockFlutterSecureStorage extends _i1.Mock
               #mOptions: mOptions,
               #wOptions: wOptions,
             }),
-            returnValue: _i39.Future<String?>.value(),
+            returnValue: _i42.Future<String?>.value(),
           )
-          as _i39.Future<String?>);
+          as _i42.Future<String?>);
 
   @override
-  _i39.Future<bool> containsKey({
+  _i42.Future<bool> containsKey({
     required String? key,
     _i3.AppleOptions? iOptions,
     _i3.AndroidOptions? aOptions,
@@ -1477,12 +1507,12 @@ class MockFlutterSecureStorage extends _i1.Mock
               #mOptions: mOptions,
               #wOptions: wOptions,
             }),
-            returnValue: _i39.Future<bool>.value(false),
+            returnValue: _i42.Future<bool>.value(false),
           )
-          as _i39.Future<bool>);
+          as _i42.Future<bool>);
 
   @override
-  _i39.Future<void> delete({
+  _i42.Future<void> delete({
     required String? key,
     _i3.AppleOptions? iOptions,
     _i3.AndroidOptions? aOptions,
@@ -1501,13 +1531,13 @@ class MockFlutterSecureStorage extends _i1.Mock
               #mOptions: mOptions,
               #wOptions: wOptions,
             }),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<Map<String, String>> readAll({
+  _i42.Future<Map<String, String>> readAll({
     _i3.AppleOptions? iOptions,
     _i3.AndroidOptions? aOptions,
     _i3.LinuxOptions? lOptions,
@@ -1524,14 +1554,14 @@ class MockFlutterSecureStorage extends _i1.Mock
               #mOptions: mOptions,
               #wOptions: wOptions,
             }),
-            returnValue: _i39.Future<Map<String, String>>.value(
+            returnValue: _i42.Future<Map<String, String>>.value(
               <String, String>{},
             ),
           )
-          as _i39.Future<Map<String, String>>);
+          as _i42.Future<Map<String, String>>);
 
   @override
-  _i39.Future<void> deleteAll({
+  _i42.Future<void> deleteAll({
     _i3.AppleOptions? iOptions,
     _i3.AndroidOptions? aOptions,
     _i3.LinuxOptions? lOptions,
@@ -1548,21 +1578,21 @@ class MockFlutterSecureStorage extends _i1.Mock
               #mOptions: mOptions,
               #wOptions: wOptions,
             }),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<bool?> isCupertinoProtectedDataAvailable() =>
+  _i42.Future<bool?> isCupertinoProtectedDataAvailable() =>
       (super.noSuchMethod(
             Invocation.method(#isCupertinoProtectedDataAvailable, []),
-            returnValue: _i39.Future<bool?>.value(),
+            returnValue: _i42.Future<bool?>.value(),
           )
-          as _i39.Future<bool?>);
+          as _i42.Future<bool?>);
 
   @override
-  _i39.Future<_i3.SecureStorageUpgradeStatus> checkUpgradeStatus({
+  _i42.Future<_i3.SecureStorageUpgradeStatus> checkUpgradeStatus({
     _i3.AppleOptions? iOptions,
     _i3.AndroidOptions? aOptions,
     _i3.LinuxOptions? lOptions,
@@ -1579,7 +1609,7 @@ class MockFlutterSecureStorage extends _i1.Mock
               #mOptions: mOptions,
               #wOptions: wOptions,
             }),
-            returnValue: _i39.Future<_i3.SecureStorageUpgradeStatus>.value(
+            returnValue: _i42.Future<_i3.SecureStorageUpgradeStatus>.value(
               _FakeSecureStorageUpgradeStatus_12(
                 this,
                 Invocation.method(#checkUpgradeStatus, [], {
@@ -1593,7 +1623,7 @@ class MockFlutterSecureStorage extends _i1.Mock
               ),
             ),
           )
-          as _i39.Future<_i3.SecureStorageUpgradeStatus>);
+          as _i42.Future<_i3.SecureStorageUpgradeStatus>);
 }
 
 /// A class which mocks [SessionRepository].
@@ -1613,52 +1643,52 @@ class MockSessionRepository extends _i1.Mock implements _i6.SessionRepository {
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i8.SessionRes>> create(
-    _i40.SessionCreateReq? data,
+  _i42.Future<_i4.ApiResponse<_i8.SessionRes>> create(
+    _i43.SessionCreateReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<_i4.ApiResponse<_i8.SessionRes>>.value(
+            returnValue: _i42.Future<_i4.ApiResponse<_i8.SessionRes>>.value(
               _FakeApiResponse_13<_i8.SessionRes>(
                 this,
                 Invocation.method(#create, [data]),
               ),
             ),
           )
-          as _i39.Future<_i4.ApiResponse<_i8.SessionRes>>);
+          as _i42.Future<_i4.ApiResponse<_i8.SessionRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i41.TokenRes>> refresh(
-    _i42.TokenRefreshReq? data,
+  _i42.Future<_i4.ApiResponse<_i44.TokenRes>> refresh(
+    _i45.TokenRefreshReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#refresh, [data]),
-            returnValue: _i39.Future<_i4.ApiResponse<_i41.TokenRes>>.value(
-              _FakeApiResponse_13<_i41.TokenRes>(
+            returnValue: _i42.Future<_i4.ApiResponse<_i44.TokenRes>>.value(
+              _FakeApiResponse_13<_i44.TokenRes>(
                 this,
                 Invocation.method(#refresh, [data]),
               ),
             ),
           )
-          as _i39.Future<_i4.ApiResponse<_i41.TokenRes>>);
+          as _i42.Future<_i4.ApiResponse<_i44.TokenRes>>);
 
   @override
-  _i39.Future<void> delete(_i42.TokenRefreshReq? data) =>
+  _i42.Future<void> delete(_i45.TokenRefreshReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<void> forgotPassword(_i43.PasswordForgotReq? data) =>
+  _i42.Future<void> forgotPassword(_i46.PasswordForgotReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#forgotPassword, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [SessionRepositoryLocal].
@@ -1693,52 +1723,52 @@ class MockSessionRepositoryLocal extends _i1.Mock
           as _i5.SharedPreferences);
 
   @override
-  _i39.Future<_i8.SessionRes?> findByID() =>
+  _i42.Future<_i8.SessionRes?> findByID() =>
       (super.noSuchMethod(
             Invocation.method(#findByID, []),
-            returnValue: _i39.Future<_i8.SessionRes?>.value(),
+            returnValue: _i42.Future<_i8.SessionRes?>.value(),
           )
-          as _i39.Future<_i8.SessionRes?>);
+          as _i42.Future<_i8.SessionRes?>);
 
   @override
-  _i39.Future<void> update(_i8.SessionRes? data) =>
+  _i42.Future<void> update(_i8.SessionRes? data) =>
       (super.noSuchMethod(
             Invocation.method(#update, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<void> delete() =>
+  _i42.Future<void> delete() =>
       (super.noSuchMethod(
             Invocation.method(#delete, []),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<String> findDeviceId() =>
+  _i42.Future<String> findDeviceId() =>
       (super.noSuchMethod(
             Invocation.method(#findDeviceId, []),
-            returnValue: _i39.Future<String>.value(
-              _i44.dummyValue<String>(
+            returnValue: _i42.Future<String>.value(
+              _i47.dummyValue<String>(
                 this,
                 Invocation.method(#findDeviceId, []),
               ),
             ),
           )
-          as _i39.Future<String>);
+          as _i42.Future<String>);
 
   @override
-  _i39.Future<void> updateCompanyCode(String? code) =>
+  _i42.Future<void> updateCompanyCode(String? code) =>
       (super.noSuchMethod(
             Invocation.method(#updateCompanyCode, [code]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [SessionService].
@@ -1782,79 +1812,79 @@ class MockSessionService extends _i1.Mock implements _i13.SessionService {
           as bool);
 
   @override
-  _i39.Future<void> load() =>
+  _i42.Future<void> load() =>
       (super.noSuchMethod(
             Invocation.method(#load, []),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<_i8.SessionRes> create(_i40.SessionCreateReq? data) =>
+  _i42.Future<_i8.SessionRes> create(_i43.SessionCreateReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<_i8.SessionRes>.value(
+            returnValue: _i42.Future<_i8.SessionRes>.value(
               _FakeSessionRes_18(this, Invocation.method(#create, [data])),
             ),
           )
-          as _i39.Future<_i8.SessionRes>);
+          as _i42.Future<_i8.SessionRes>);
 
   @override
-  _i39.Future<String> refresh() =>
+  _i42.Future<String> refresh() =>
       (super.noSuchMethod(
             Invocation.method(#refresh, []),
-            returnValue: _i39.Future<String>.value(
-              _i44.dummyValue<String>(this, Invocation.method(#refresh, [])),
+            returnValue: _i42.Future<String>.value(
+              _i47.dummyValue<String>(this, Invocation.method(#refresh, [])),
             ),
           )
-          as _i39.Future<String>);
+          as _i42.Future<String>);
 
   @override
-  void addSignOutHook(_i39.Future<void> Function()? hook) => super.noSuchMethod(
+  void addSignOutHook(_i42.Future<void> Function()? hook) => super.noSuchMethod(
     Invocation.method(#addSignOutHook, [hook]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i39.Future<void> delete() =>
+  _i42.Future<void> delete() =>
       (super.noSuchMethod(
             Invocation.method(#delete, []),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<void> expire() =>
+  _i42.Future<void> expire() =>
       (super.noSuchMethod(
             Invocation.method(#expire, []),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<void> forgotPassword(_i43.PasswordForgotReq? data) =>
+  _i42.Future<void> forgotPassword(_i46.PasswordForgotReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#forgotPassword, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<String> findDeviceId() =>
+  _i42.Future<String> findDeviceId() =>
       (super.noSuchMethod(
             Invocation.method(#findDeviceId, []),
-            returnValue: _i39.Future<String>.value(
-              _i44.dummyValue<String>(
+            returnValue: _i42.Future<String>.value(
+              _i47.dummyValue<String>(
                 this,
                 Invocation.method(#findDeviceId, []),
               ),
             ),
           )
-          as _i39.Future<String>);
+          as _i42.Future<String>);
 
   @override
   bool isAuthorizedForPermission(String? permission) =>
@@ -1865,13 +1895,13 @@ class MockSessionService extends _i1.Mock implements _i13.SessionService {
           as bool);
 
   @override
-  void addListener(_i45.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i48.VoidCallback? listener) => super.noSuchMethod(
     Invocation.method(#addListener, [listener]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void removeListener(_i45.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i48.VoidCallback? listener) => super.noSuchMethod(
     Invocation.method(#removeListener, [listener]),
     returnValueForMissingStub: null,
   );
@@ -1899,42 +1929,42 @@ class MockLocationRepository extends _i1.Mock
   }
 
   @override
-  _i39.Future<bool> isServiceEnabled() =>
+  _i42.Future<bool> isServiceEnabled() =>
       (super.noSuchMethod(
             Invocation.method(#isServiceEnabled, []),
-            returnValue: _i39.Future<bool>.value(false),
+            returnValue: _i42.Future<bool>.value(false),
           )
-          as _i39.Future<bool>);
+          as _i42.Future<bool>);
 
   @override
-  _i39.Future<_i9.LocationPermission> findPermission() =>
+  _i42.Future<_i9.LocationPermission> findPermission() =>
       (super.noSuchMethod(
             Invocation.method(#findPermission, []),
-            returnValue: _i39.Future<_i9.LocationPermission>.value(
+            returnValue: _i42.Future<_i9.LocationPermission>.value(
               _i9.LocationPermission.denied,
             ),
           )
-          as _i39.Future<_i9.LocationPermission>);
+          as _i42.Future<_i9.LocationPermission>);
 
   @override
-  _i39.Future<_i9.LocationPermission> requestPermission() =>
+  _i42.Future<_i9.LocationPermission> requestPermission() =>
       (super.noSuchMethod(
             Invocation.method(#requestPermission, []),
-            returnValue: _i39.Future<_i9.LocationPermission>.value(
+            returnValue: _i42.Future<_i9.LocationPermission>.value(
               _i9.LocationPermission.denied,
             ),
           )
-          as _i39.Future<_i9.LocationPermission>);
+          as _i42.Future<_i9.LocationPermission>);
 
   @override
-  _i39.Future<_i9.Position> findCurrent() =>
+  _i42.Future<_i9.Position> findCurrent() =>
       (super.noSuchMethod(
             Invocation.method(#findCurrent, []),
-            returnValue: _i39.Future<_i9.Position>.value(
+            returnValue: _i42.Future<_i9.Position>.value(
               _FakePosition_19(this, Invocation.method(#findCurrent, [])),
             ),
           )
-          as _i39.Future<_i9.Position>);
+          as _i42.Future<_i9.Position>);
 }
 
 /// A class which mocks [LocationService].
@@ -1957,14 +1987,14 @@ class MockLocationService extends _i1.Mock implements _i12.LocationService {
           as _i10.LocationRepository);
 
   @override
-  _i39.Future<_i9.Position> findCurrent() =>
+  _i42.Future<_i9.Position> findCurrent() =>
       (super.noSuchMethod(
             Invocation.method(#findCurrent, []),
-            returnValue: _i39.Future<_i9.Position>.value(
+            returnValue: _i42.Future<_i9.Position>.value(
               _FakePosition_19(this, Invocation.method(#findCurrent, [])),
             ),
           )
-          as _i39.Future<_i9.Position>);
+          as _i42.Future<_i9.Position>);
 }
 
 /// A class which mocks [AttendanceRepository].
@@ -1985,60 +2015,60 @@ class MockAttendanceRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i14.AttendanceEventRes>> clockIn(
-    _i46.ClockReq? data,
+  _i42.Future<_i4.ApiResponse<_i14.AttendanceEventRes>> clockIn(
+    _i49.ClockReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#clockIn, [data]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>.value(
                   _FakeApiResponse_13<_i14.AttendanceEventRes>(
                     this,
                     Invocation.method(#clockIn, [data]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>);
+          as _i42.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i14.AttendanceEventRes>> clockOut(
-    _i46.ClockReq? data,
+  _i42.Future<_i4.ApiResponse<_i14.AttendanceEventRes>> clockOut(
+    _i49.ClockReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#clockOut, [data]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>.value(
                   _FakeApiResponse_13<_i14.AttendanceEventRes>(
                     this,
                     Invocation.method(#clockOut, [data]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>);
+          as _i42.Future<_i4.ApiResponse<_i14.AttendanceEventRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i15.PaginationResult<_i47.AttendanceDayRes>>>
-  findByFilter(_i48.AttendanceDayFilterReq? params) =>
+  _i42.Future<_i4.ApiResponse<_i15.PaginationResult<_i50.AttendanceDayRes>>>
+  findByFilter(_i51.AttendanceDayFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
-                  _i4.ApiResponse<_i15.PaginationResult<_i47.AttendanceDayRes>>
+                _i42.Future<
+                  _i4.ApiResponse<_i15.PaginationResult<_i50.AttendanceDayRes>>
                 >.value(
                   _FakeApiResponse_13<
-                    _i15.PaginationResult<_i47.AttendanceDayRes>
+                    _i15.PaginationResult<_i50.AttendanceDayRes>
                   >(this, Invocation.method(#findByFilter, [params])),
                 ),
           )
-          as _i39.Future<
-            _i4.ApiResponse<_i15.PaginationResult<_i47.AttendanceDayRes>>
+          as _i42.Future<
+            _i4.ApiResponse<_i15.PaginationResult<_i50.AttendanceDayRes>>
           >);
 }
 
 /// A class which mocks [AttendanceService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAttendanceService extends _i1.Mock implements _i49.AttendanceService {
+class MockAttendanceService extends _i1.Mock implements _i52.AttendanceService {
   MockAttendanceService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2077,46 +2107,46 @@ class MockAttendanceService extends _i1.Mock implements _i49.AttendanceService {
           as _i13.SessionService);
 
   @override
-  _i39.Future<_i14.AttendanceEventRes> clockIn({String? reason}) =>
+  _i42.Future<_i14.AttendanceEventRes> clockIn({String? reason}) =>
       (super.noSuchMethod(
             Invocation.method(#clockIn, [], {#reason: reason}),
-            returnValue: _i39.Future<_i14.AttendanceEventRes>.value(
+            returnValue: _i42.Future<_i14.AttendanceEventRes>.value(
               _FakeAttendanceEventRes_24(
                 this,
                 Invocation.method(#clockIn, [], {#reason: reason}),
               ),
             ),
           )
-          as _i39.Future<_i14.AttendanceEventRes>);
+          as _i42.Future<_i14.AttendanceEventRes>);
 
   @override
-  _i39.Future<_i14.AttendanceEventRes> clockOut({String? reason}) =>
+  _i42.Future<_i14.AttendanceEventRes> clockOut({String? reason}) =>
       (super.noSuchMethod(
             Invocation.method(#clockOut, [], {#reason: reason}),
-            returnValue: _i39.Future<_i14.AttendanceEventRes>.value(
+            returnValue: _i42.Future<_i14.AttendanceEventRes>.value(
               _FakeAttendanceEventRes_24(
                 this,
                 Invocation.method(#clockOut, [], {#reason: reason}),
               ),
             ),
           )
-          as _i39.Future<_i14.AttendanceEventRes>);
+          as _i42.Future<_i14.AttendanceEventRes>);
 
   @override
-  _i39.Future<_i15.PaginationResult<_i47.AttendanceDayRes>> findByFilter(
-    _i48.AttendanceDayFilterReq? params,
+  _i42.Future<_i15.PaginationResult<_i50.AttendanceDayRes>> findByFilter(
+    _i51.AttendanceDayFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<_i15.PaginationResult<_i47.AttendanceDayRes>>.value(
-                  _FakePaginationResult_25<_i47.AttendanceDayRes>(
+                _i42.Future<_i15.PaginationResult<_i50.AttendanceDayRes>>.value(
+                  _FakePaginationResult_25<_i50.AttendanceDayRes>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i15.PaginationResult<_i47.AttendanceDayRes>>);
+          as _i42.Future<_i15.PaginationResult<_i50.AttendanceDayRes>>);
 }
 
 /// A class which mocks [AttendanceCorrectionRepository].
@@ -2137,51 +2167,51 @@ class MockAttendanceCorrectionRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<
-    _i4.ApiResponse<_i15.PaginationResult<_i50.AttendanceCorrectionRes>>
+  _i42.Future<
+    _i4.ApiResponse<_i15.PaginationResult<_i53.AttendanceCorrectionRes>>
   >
-  findByFilter(_i51.AttendanceCorrectionFilterReq? params) =>
+  findByFilter(_i54.AttendanceCorrectionFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
+                _i42.Future<
                   _i4.ApiResponse<
-                    _i15.PaginationResult<_i50.AttendanceCorrectionRes>
+                    _i15.PaginationResult<_i53.AttendanceCorrectionRes>
                   >
                 >.value(
                   _FakeApiResponse_13<
-                    _i15.PaginationResult<_i50.AttendanceCorrectionRes>
+                    _i15.PaginationResult<_i53.AttendanceCorrectionRes>
                   >(this, Invocation.method(#findByFilter, [params])),
                 ),
           )
-          as _i39.Future<
-            _i4.ApiResponse<_i15.PaginationResult<_i50.AttendanceCorrectionRes>>
+          as _i42.Future<
+            _i4.ApiResponse<_i15.PaginationResult<_i53.AttendanceCorrectionRes>>
           >);
 
   @override
-  _i39.Future<void> create(_i52.AttendanceCorrectionCreateReq? data) =>
+  _i42.Future<void> create(_i55.AttendanceCorrectionCreateReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<void> cancel(String? id) =>
+  _i42.Future<void> cancel(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#cancel, [id]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [AttendanceCorrectionService].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockAttendanceCorrectionService extends _i1.Mock
-    implements _i53.AttendanceCorrectionService {
+    implements _i56.AttendanceCorrectionService {
   MockAttendanceCorrectionService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2198,40 +2228,40 @@ class MockAttendanceCorrectionService extends _i1.Mock
           as _i16.AttendanceCorrectionRepository);
 
   @override
-  _i39.Future<_i15.PaginationResult<_i50.AttendanceCorrectionRes>> findByFilter(
-    _i51.AttendanceCorrectionFilterReq? params,
+  _i42.Future<_i15.PaginationResult<_i53.AttendanceCorrectionRes>> findByFilter(
+    _i54.AttendanceCorrectionFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
-                  _i15.PaginationResult<_i50.AttendanceCorrectionRes>
+                _i42.Future<
+                  _i15.PaginationResult<_i53.AttendanceCorrectionRes>
                 >.value(
-                  _FakePaginationResult_25<_i50.AttendanceCorrectionRes>(
+                  _FakePaginationResult_25<_i53.AttendanceCorrectionRes>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i15.PaginationResult<_i50.AttendanceCorrectionRes>>);
+          as _i42.Future<_i15.PaginationResult<_i53.AttendanceCorrectionRes>>);
 
   @override
-  _i39.Future<void> create(_i52.AttendanceCorrectionCreateReq? data) =>
+  _i42.Future<void> create(_i55.AttendanceCorrectionCreateReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<void> cancel(String? id) =>
+  _i42.Future<void> cancel(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#cancel, [id]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [LeaveRepository].
@@ -2251,12 +2281,12 @@ class MockLeaveRepository extends _i1.Mock implements _i17.LeaveRepository {
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i15.PaginationResult<_i18.LeaveRequestRes>>>
-  findByFilter(_i54.LeaveRequestFilterReq? params) =>
+  _i42.Future<_i4.ApiResponse<_i15.PaginationResult<_i18.LeaveRequestRes>>>
+  findByFilter(_i57.LeaveRequestFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
+                _i42.Future<
                   _i4.ApiResponse<_i15.PaginationResult<_i18.LeaveRequestRes>>
                 >.value(
                   _FakeApiResponse_13<
@@ -2264,62 +2294,62 @@ class MockLeaveRepository extends _i1.Mock implements _i17.LeaveRepository {
                   >(this, Invocation.method(#findByFilter, [params])),
                 ),
           )
-          as _i39.Future<
+          as _i42.Future<
             _i4.ApiResponse<_i15.PaginationResult<_i18.LeaveRequestRes>>
           >);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i18.LeaveRequestRes>> findByID(String? id) =>
+  _i42.Future<_i4.ApiResponse<_i18.LeaveRequestRes>> findByID(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#findByID, [id]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>.value(
                   _FakeApiResponse_13<_i18.LeaveRequestRes>(
                     this,
                     Invocation.method(#findByID, [id]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>);
+          as _i42.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i18.LeaveRequestRes>> create(
-    _i55.LeaveRequestCreateReq? data,
+  _i42.Future<_i4.ApiResponse<_i18.LeaveRequestRes>> create(
+    _i58.LeaveRequestCreateReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>.value(
                   _FakeApiResponse_13<_i18.LeaveRequestRes>(
                     this,
                     Invocation.method(#create, [data]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>);
+          as _i42.Future<_i4.ApiResponse<_i18.LeaveRequestRes>>);
 
   @override
-  _i39.Future<void> cancel(String? id) =>
+  _i42.Future<void> cancel(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#cancel, [id]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<_i56.Uint8List> downloadAttachment(String? id) =>
+  _i42.Future<_i59.Uint8List> downloadAttachment(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#downloadAttachment, [id]),
-            returnValue: _i39.Future<_i56.Uint8List>.value(_i56.Uint8List(0)),
+            returnValue: _i42.Future<_i59.Uint8List>.value(_i59.Uint8List(0)),
           )
-          as _i39.Future<_i56.Uint8List>);
+          as _i42.Future<_i59.Uint8List>);
 }
 
 /// A class which mocks [LeaveService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLeaveService extends _i1.Mock implements _i57.LeaveService {
+class MockLeaveService extends _i1.Mock implements _i60.LeaveService {
   MockLeaveService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2336,57 +2366,57 @@ class MockLeaveService extends _i1.Mock implements _i57.LeaveService {
           as _i17.LeaveRepository);
 
   @override
-  _i39.Future<_i15.PaginationResult<_i18.LeaveRequestRes>> findByFilter(
-    _i54.LeaveRequestFilterReq? params,
+  _i42.Future<_i15.PaginationResult<_i18.LeaveRequestRes>> findByFilter(
+    _i57.LeaveRequestFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<_i15.PaginationResult<_i18.LeaveRequestRes>>.value(
+                _i42.Future<_i15.PaginationResult<_i18.LeaveRequestRes>>.value(
                   _FakePaginationResult_25<_i18.LeaveRequestRes>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i15.PaginationResult<_i18.LeaveRequestRes>>);
+          as _i42.Future<_i15.PaginationResult<_i18.LeaveRequestRes>>);
 
   @override
-  _i39.Future<_i18.LeaveRequestRes> findByID(String? id) =>
+  _i42.Future<_i18.LeaveRequestRes> findByID(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#findByID, [id]),
-            returnValue: _i39.Future<_i18.LeaveRequestRes>.value(
+            returnValue: _i42.Future<_i18.LeaveRequestRes>.value(
               _FakeLeaveRequestRes_28(this, Invocation.method(#findByID, [id])),
             ),
           )
-          as _i39.Future<_i18.LeaveRequestRes>);
+          as _i42.Future<_i18.LeaveRequestRes>);
 
   @override
-  _i39.Future<_i18.LeaveRequestRes> create(_i55.LeaveRequestCreateReq? data) =>
+  _i42.Future<_i18.LeaveRequestRes> create(_i58.LeaveRequestCreateReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<_i18.LeaveRequestRes>.value(
+            returnValue: _i42.Future<_i18.LeaveRequestRes>.value(
               _FakeLeaveRequestRes_28(this, Invocation.method(#create, [data])),
             ),
           )
-          as _i39.Future<_i18.LeaveRequestRes>);
+          as _i42.Future<_i18.LeaveRequestRes>);
 
   @override
-  _i39.Future<void> cancel(String? id) =>
+  _i42.Future<void> cancel(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#cancel, [id]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 
   @override
-  _i39.Future<_i56.Uint8List> downloadAttachment(String? id) =>
+  _i42.Future<_i59.Uint8List> downloadAttachment(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#downloadAttachment, [id]),
-            returnValue: _i39.Future<_i56.Uint8List>.value(_i56.Uint8List(0)),
+            returnValue: _i42.Future<_i59.Uint8List>.value(_i59.Uint8List(0)),
           )
-          as _i39.Future<_i56.Uint8List>);
+          as _i42.Future<_i59.Uint8List>);
 }
 
 /// A class which mocks [LeaveBalanceRepository].
@@ -2407,27 +2437,27 @@ class MockLeaveBalanceRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<List<_i58.LeaveBalanceRes>>> findByFilter(
-    _i59.LeaveBalanceFilterReq? params,
+  _i42.Future<_i4.ApiResponse<List<_i61.LeaveBalanceRes>>> findByFilter(
+    _i62.LeaveBalanceFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<List<_i58.LeaveBalanceRes>>>.value(
-                  _FakeApiResponse_13<List<_i58.LeaveBalanceRes>>(
+                _i42.Future<_i4.ApiResponse<List<_i61.LeaveBalanceRes>>>.value(
+                  _FakeApiResponse_13<List<_i61.LeaveBalanceRes>>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<List<_i58.LeaveBalanceRes>>>);
+          as _i42.Future<_i4.ApiResponse<List<_i61.LeaveBalanceRes>>>);
 }
 
 /// A class which mocks [LeaveBalanceService].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLeaveBalanceService extends _i1.Mock
-    implements _i60.LeaveBalanceService {
+    implements _i63.LeaveBalanceService {
   MockLeaveBalanceService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2444,16 +2474,16 @@ class MockLeaveBalanceService extends _i1.Mock
           as _i19.LeaveBalanceRepository);
 
   @override
-  _i39.Future<List<_i58.LeaveBalanceRes>> findByFilter(
-    _i59.LeaveBalanceFilterReq? params,
+  _i42.Future<List<_i61.LeaveBalanceRes>> findByFilter(
+    _i62.LeaveBalanceFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
-            returnValue: _i39.Future<List<_i58.LeaveBalanceRes>>.value(
-              <_i58.LeaveBalanceRes>[],
+            returnValue: _i42.Future<List<_i61.LeaveBalanceRes>>.value(
+              <_i61.LeaveBalanceRes>[],
             ),
           )
-          as _i39.Future<List<_i58.LeaveBalanceRes>>);
+          as _i42.Future<List<_i61.LeaveBalanceRes>>);
 }
 
 /// A class which mocks [LeaveCalendarRepository].
@@ -2474,27 +2504,27 @@ class MockLeaveCalendarRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i21.LeaveCalendarRes>> findByFilter(
-    _i61.LeaveCalendarFilterReq? params,
+  _i42.Future<_i4.ApiResponse<_i21.LeaveCalendarRes>> findByFilter(
+    _i64.LeaveCalendarFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i21.LeaveCalendarRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i21.LeaveCalendarRes>>.value(
                   _FakeApiResponse_13<_i21.LeaveCalendarRes>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i21.LeaveCalendarRes>>);
+          as _i42.Future<_i4.ApiResponse<_i21.LeaveCalendarRes>>);
 }
 
 /// A class which mocks [LeaveCalendarService].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLeaveCalendarService extends _i1.Mock
-    implements _i62.LeaveCalendarService {
+    implements _i65.LeaveCalendarService {
   MockLeaveCalendarService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2511,19 +2541,19 @@ class MockLeaveCalendarService extends _i1.Mock
           as _i20.LeaveCalendarRepository);
 
   @override
-  _i39.Future<_i21.LeaveCalendarRes> findByFilter(
-    _i61.LeaveCalendarFilterReq? params,
+  _i42.Future<_i21.LeaveCalendarRes> findByFilter(
+    _i64.LeaveCalendarFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
-            returnValue: _i39.Future<_i21.LeaveCalendarRes>.value(
+            returnValue: _i42.Future<_i21.LeaveCalendarRes>.value(
               _FakeLeaveCalendarRes_31(
                 this,
                 Invocation.method(#findByFilter, [params]),
               ),
             ),
           )
-          as _i39.Future<_i21.LeaveCalendarRes>);
+          as _i42.Future<_i21.LeaveCalendarRes>);
 }
 
 /// A class which mocks [LeaveTypeRepository].
@@ -2544,29 +2574,29 @@ class MockLeaveTypeRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i15.PaginationResult<_i63.LeaveTypeRes>>>
-  findByFilter(_i64.LeaveTypeFilterReq? params) =>
+  _i42.Future<_i4.ApiResponse<_i15.PaginationResult<_i66.LeaveTypeRes>>>
+  findByFilter(_i67.LeaveTypeFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
-                  _i4.ApiResponse<_i15.PaginationResult<_i63.LeaveTypeRes>>
+                _i42.Future<
+                  _i4.ApiResponse<_i15.PaginationResult<_i66.LeaveTypeRes>>
                 >.value(
-                  _FakeApiResponse_13<_i15.PaginationResult<_i63.LeaveTypeRes>>(
+                  _FakeApiResponse_13<_i15.PaginationResult<_i66.LeaveTypeRes>>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<
-            _i4.ApiResponse<_i15.PaginationResult<_i63.LeaveTypeRes>>
+          as _i42.Future<
+            _i4.ApiResponse<_i15.PaginationResult<_i66.LeaveTypeRes>>
           >);
 }
 
 /// A class which mocks [LeaveTypeService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLeaveTypeService extends _i1.Mock implements _i65.LeaveTypeService {
+class MockLeaveTypeService extends _i1.Mock implements _i68.LeaveTypeService {
   MockLeaveTypeService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2583,20 +2613,20 @@ class MockLeaveTypeService extends _i1.Mock implements _i65.LeaveTypeService {
           as _i22.LeaveTypeRepository);
 
   @override
-  _i39.Future<_i15.PaginationResult<_i63.LeaveTypeRes>> findByFilter(
-    _i64.LeaveTypeFilterReq? params,
+  _i42.Future<_i15.PaginationResult<_i66.LeaveTypeRes>> findByFilter(
+    _i67.LeaveTypeFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<_i15.PaginationResult<_i63.LeaveTypeRes>>.value(
-                  _FakePaginationResult_25<_i63.LeaveTypeRes>(
+                _i42.Future<_i15.PaginationResult<_i66.LeaveTypeRes>>.value(
+                  _FakePaginationResult_25<_i66.LeaveTypeRes>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i15.PaginationResult<_i63.LeaveTypeRes>>);
+          as _i42.Future<_i15.PaginationResult<_i66.LeaveTypeRes>>);
 }
 
 /// A class which mocks [OvertimeRepository].
@@ -2617,12 +2647,12 @@ class MockOvertimeRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i15.PaginationResult<_i24.OvertimeRequestRes>>>
-  findByFilter(_i66.OvertimeRequestFilterReq? params) =>
+  _i42.Future<_i4.ApiResponse<_i15.PaginationResult<_i24.OvertimeRequestRes>>>
+  findByFilter(_i69.OvertimeRequestFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
+                _i42.Future<
                   _i4.ApiResponse<
                     _i15.PaginationResult<_i24.OvertimeRequestRes>
                   >
@@ -2632,54 +2662,54 @@ class MockOvertimeRepository extends _i1.Mock
                   >(this, Invocation.method(#findByFilter, [params])),
                 ),
           )
-          as _i39.Future<
+          as _i42.Future<
             _i4.ApiResponse<_i15.PaginationResult<_i24.OvertimeRequestRes>>
           >);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>> findByID(String? id) =>
+  _i42.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>> findByID(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#findByID, [id]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>.value(
                   _FakeApiResponse_13<_i24.OvertimeRequestRes>(
                     this,
                     Invocation.method(#findByID, [id]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>);
+          as _i42.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>> create(
-    _i67.OvertimeRequestCreateReq? data,
+  _i42.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>> create(
+    _i70.OvertimeRequestCreateReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>.value(
                   _FakeApiResponse_13<_i24.OvertimeRequestRes>(
                     this,
                     Invocation.method(#create, [data]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>);
+          as _i42.Future<_i4.ApiResponse<_i24.OvertimeRequestRes>>);
 
   @override
-  _i39.Future<void> cancel(String? id) =>
+  _i42.Future<void> cancel(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#cancel, [id]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [OvertimeService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockOvertimeService extends _i1.Mock implements _i68.OvertimeService {
+class MockOvertimeService extends _i1.Mock implements _i71.OvertimeService {
   MockOvertimeService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2696,13 +2726,13 @@ class MockOvertimeService extends _i1.Mock implements _i68.OvertimeService {
           as _i23.OvertimeRepository);
 
   @override
-  _i39.Future<_i15.PaginationResult<_i24.OvertimeRequestRes>> findByFilter(
-    _i66.OvertimeRequestFilterReq? params,
+  _i42.Future<_i15.PaginationResult<_i24.OvertimeRequestRes>> findByFilter(
+    _i69.OvertimeRequestFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
+                _i42.Future<
                   _i15.PaginationResult<_i24.OvertimeRequestRes>
                 >.value(
                   _FakePaginationResult_25<_i24.OvertimeRequestRes>(
@@ -2711,44 +2741,44 @@ class MockOvertimeService extends _i1.Mock implements _i68.OvertimeService {
                   ),
                 ),
           )
-          as _i39.Future<_i15.PaginationResult<_i24.OvertimeRequestRes>>);
+          as _i42.Future<_i15.PaginationResult<_i24.OvertimeRequestRes>>);
 
   @override
-  _i39.Future<_i24.OvertimeRequestRes> findByID(String? id) =>
+  _i42.Future<_i24.OvertimeRequestRes> findByID(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#findByID, [id]),
-            returnValue: _i39.Future<_i24.OvertimeRequestRes>.value(
+            returnValue: _i42.Future<_i24.OvertimeRequestRes>.value(
               _FakeOvertimeRequestRes_34(
                 this,
                 Invocation.method(#findByID, [id]),
               ),
             ),
           )
-          as _i39.Future<_i24.OvertimeRequestRes>);
+          as _i42.Future<_i24.OvertimeRequestRes>);
 
   @override
-  _i39.Future<_i24.OvertimeRequestRes> create(
-    _i67.OvertimeRequestCreateReq? data,
+  _i42.Future<_i24.OvertimeRequestRes> create(
+    _i70.OvertimeRequestCreateReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<_i24.OvertimeRequestRes>.value(
+            returnValue: _i42.Future<_i24.OvertimeRequestRes>.value(
               _FakeOvertimeRequestRes_34(
                 this,
                 Invocation.method(#create, [data]),
               ),
             ),
           )
-          as _i39.Future<_i24.OvertimeRequestRes>);
+          as _i42.Future<_i24.OvertimeRequestRes>);
 
   @override
-  _i39.Future<void> cancel(String? id) =>
+  _i42.Future<void> cancel(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#cancel, [id]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [OvertimeRuleRepository].
@@ -2769,25 +2799,25 @@ class MockOvertimeRuleRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i26.OvertimeRuleRes>> findAll() =>
+  _i42.Future<_i4.ApiResponse<_i26.OvertimeRuleRes>> findAll() =>
       (super.noSuchMethod(
             Invocation.method(#findAll, []),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i26.OvertimeRuleRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i26.OvertimeRuleRes>>.value(
                   _FakeApiResponse_13<_i26.OvertimeRuleRes>(
                     this,
                     Invocation.method(#findAll, []),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i26.OvertimeRuleRes>>);
+          as _i42.Future<_i4.ApiResponse<_i26.OvertimeRuleRes>>);
 }
 
 /// A class which mocks [OvertimeRuleService].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockOvertimeRuleService extends _i1.Mock
-    implements _i69.OvertimeRuleService {
+    implements _i72.OvertimeRuleService {
   MockOvertimeRuleService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2804,14 +2834,14 @@ class MockOvertimeRuleService extends _i1.Mock
           as _i25.OvertimeRuleRepository);
 
   @override
-  _i39.Future<_i26.OvertimeRuleRes> findAll() =>
+  _i42.Future<_i26.OvertimeRuleRes> findAll() =>
       (super.noSuchMethod(
             Invocation.method(#findAll, []),
-            returnValue: _i39.Future<_i26.OvertimeRuleRes>.value(
+            returnValue: _i42.Future<_i26.OvertimeRuleRes>.value(
               _FakeOvertimeRuleRes_36(this, Invocation.method(#findAll, [])),
             ),
           )
-          as _i39.Future<_i26.OvertimeRuleRes>);
+          as _i42.Future<_i26.OvertimeRuleRes>);
 }
 
 /// A class which mocks [OvertimeSummaryRepository].
@@ -2832,27 +2862,27 @@ class MockOvertimeSummaryRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i28.OvertimeSummaryRes>> findByFilter(
-    _i70.OvertimeSummaryFilterReq? params,
+  _i42.Future<_i4.ApiResponse<_i28.OvertimeSummaryRes>> findByFilter(
+    _i73.OvertimeSummaryFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i28.OvertimeSummaryRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i28.OvertimeSummaryRes>>.value(
                   _FakeApiResponse_13<_i28.OvertimeSummaryRes>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i28.OvertimeSummaryRes>>);
+          as _i42.Future<_i4.ApiResponse<_i28.OvertimeSummaryRes>>);
 }
 
 /// A class which mocks [OvertimeSummaryService].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockOvertimeSummaryService extends _i1.Mock
-    implements _i71.OvertimeSummaryService {
+    implements _i74.OvertimeSummaryService {
   MockOvertimeSummaryService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2869,19 +2899,19 @@ class MockOvertimeSummaryService extends _i1.Mock
           as _i27.OvertimeSummaryRepository);
 
   @override
-  _i39.Future<_i28.OvertimeSummaryRes> findByFilter(
-    _i70.OvertimeSummaryFilterReq? params,
+  _i42.Future<_i28.OvertimeSummaryRes> findByFilter(
+    _i73.OvertimeSummaryFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
-            returnValue: _i39.Future<_i28.OvertimeSummaryRes>.value(
+            returnValue: _i42.Future<_i28.OvertimeSummaryRes>.value(
               _FakeOvertimeSummaryRes_38(
                 this,
                 Invocation.method(#findByFilter, [params]),
               ),
             ),
           )
-          as _i39.Future<_i28.OvertimeSummaryRes>);
+          as _i42.Future<_i28.OvertimeSummaryRes>);
 }
 
 /// A class which mocks [RosterRepository].
@@ -2901,25 +2931,25 @@ class MockRosterRepository extends _i1.Mock implements _i29.RosterRepository {
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i30.RosterRes>> findByFilter(
-    _i72.RosterFilterReq? params,
+  _i42.Future<_i4.ApiResponse<_i30.RosterRes>> findByFilter(
+    _i75.RosterFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
-            returnValue: _i39.Future<_i4.ApiResponse<_i30.RosterRes>>.value(
+            returnValue: _i42.Future<_i4.ApiResponse<_i30.RosterRes>>.value(
               _FakeApiResponse_13<_i30.RosterRes>(
                 this,
                 Invocation.method(#findByFilter, [params]),
               ),
             ),
           )
-          as _i39.Future<_i4.ApiResponse<_i30.RosterRes>>);
+          as _i42.Future<_i4.ApiResponse<_i30.RosterRes>>);
 }
 
 /// A class which mocks [RosterService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockRosterService extends _i1.Mock implements _i73.RosterService {
+class MockRosterService extends _i1.Mock implements _i76.RosterService {
   MockRosterService() {
     _i1.throwOnMissingStub(this);
   }
@@ -2936,17 +2966,17 @@ class MockRosterService extends _i1.Mock implements _i73.RosterService {
           as _i29.RosterRepository);
 
   @override
-  _i39.Future<_i30.RosterRes> findByFilter(_i72.RosterFilterReq? params) =>
+  _i42.Future<_i30.RosterRes> findByFilter(_i75.RosterFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
-            returnValue: _i39.Future<_i30.RosterRes>.value(
+            returnValue: _i42.Future<_i30.RosterRes>.value(
               _FakeRosterRes_40(
                 this,
                 Invocation.method(#findByFilter, [params]),
               ),
             ),
           )
-          as _i39.Future<_i30.RosterRes>);
+          as _i42.Future<_i30.RosterRes>);
 }
 
 /// A class which mocks [ProfileRepository].
@@ -2966,47 +2996,47 @@ class MockProfileRepository extends _i1.Mock implements _i31.ProfileRepository {
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i32.ProfileRes>> findByID() =>
+  _i42.Future<_i4.ApiResponse<_i32.ProfileRes>> findByID() =>
       (super.noSuchMethod(
             Invocation.method(#findByID, []),
-            returnValue: _i39.Future<_i4.ApiResponse<_i32.ProfileRes>>.value(
+            returnValue: _i42.Future<_i4.ApiResponse<_i32.ProfileRes>>.value(
               _FakeApiResponse_13<_i32.ProfileRes>(
                 this,
                 Invocation.method(#findByID, []),
               ),
             ),
           )
-          as _i39.Future<_i4.ApiResponse<_i32.ProfileRes>>);
+          as _i42.Future<_i4.ApiResponse<_i32.ProfileRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i32.ProfileRes>> update(
-    _i74.ProfileUpdateReq? data,
+  _i42.Future<_i4.ApiResponse<_i32.ProfileRes>> update(
+    _i77.ProfileUpdateReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#update, [data]),
-            returnValue: _i39.Future<_i4.ApiResponse<_i32.ProfileRes>>.value(
+            returnValue: _i42.Future<_i4.ApiResponse<_i32.ProfileRes>>.value(
               _FakeApiResponse_13<_i32.ProfileRes>(
                 this,
                 Invocation.method(#update, [data]),
               ),
             ),
           )
-          as _i39.Future<_i4.ApiResponse<_i32.ProfileRes>>);
+          as _i42.Future<_i4.ApiResponse<_i32.ProfileRes>>);
 
   @override
-  _i39.Future<void> changePassword(_i75.PasswordChangeReq? data) =>
+  _i42.Future<void> changePassword(_i78.PasswordChangeReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#changePassword, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [ProfileService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockProfileService extends _i1.Mock implements _i76.ProfileService {
+class MockProfileService extends _i1.Mock implements _i79.ProfileService {
   MockProfileService() {
     _i1.throwOnMissingStub(this);
   }
@@ -3023,33 +3053,33 @@ class MockProfileService extends _i1.Mock implements _i76.ProfileService {
           as _i31.ProfileRepository);
 
   @override
-  _i39.Future<_i32.ProfileRes> findByID() =>
+  _i42.Future<_i32.ProfileRes> findByID() =>
       (super.noSuchMethod(
             Invocation.method(#findByID, []),
-            returnValue: _i39.Future<_i32.ProfileRes>.value(
+            returnValue: _i42.Future<_i32.ProfileRes>.value(
               _FakeProfileRes_42(this, Invocation.method(#findByID, [])),
             ),
           )
-          as _i39.Future<_i32.ProfileRes>);
+          as _i42.Future<_i32.ProfileRes>);
 
   @override
-  _i39.Future<_i32.ProfileRes> update(_i74.ProfileUpdateReq? data) =>
+  _i42.Future<_i32.ProfileRes> update(_i77.ProfileUpdateReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#update, [data]),
-            returnValue: _i39.Future<_i32.ProfileRes>.value(
+            returnValue: _i42.Future<_i32.ProfileRes>.value(
               _FakeProfileRes_42(this, Invocation.method(#update, [data])),
             ),
           )
-          as _i39.Future<_i32.ProfileRes>);
+          as _i42.Future<_i32.ProfileRes>);
 
   @override
-  _i39.Future<void> changePassword(_i75.PasswordChangeReq? data) =>
+  _i42.Future<void> changePassword(_i78.PasswordChangeReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#changePassword, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [NotificationRepository].
@@ -3070,12 +3100,12 @@ class MockNotificationRepository extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i15.PaginationResult<_i35.NotificationRes>>>
-  findByFilter(_i77.NotificationFilterReq? params) =>
+  _i42.Future<_i4.ApiResponse<_i15.PaginationResult<_i35.NotificationRes>>>
+  findByFilter(_i80.NotificationFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
+                _i42.Future<
                   _i4.ApiResponse<_i15.PaginationResult<_i35.NotificationRes>>
                 >.value(
                   _FakeApiResponse_13<
@@ -3083,58 +3113,58 @@ class MockNotificationRepository extends _i1.Mock
                   >(this, Invocation.method(#findByFilter, [params])),
                 ),
           )
-          as _i39.Future<
+          as _i42.Future<
             _i4.ApiResponse<_i15.PaginationResult<_i35.NotificationRes>>
           >);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i78.NotificationCountRes>> findUnreadCount() =>
+  _i42.Future<_i4.ApiResponse<_i81.NotificationCountRes>> findUnreadCount() =>
       (super.noSuchMethod(
             Invocation.method(#findUnreadCount, []),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i78.NotificationCountRes>>.value(
-                  _FakeApiResponse_13<_i78.NotificationCountRes>(
+                _i42.Future<_i4.ApiResponse<_i81.NotificationCountRes>>.value(
+                  _FakeApiResponse_13<_i81.NotificationCountRes>(
                     this,
                     Invocation.method(#findUnreadCount, []),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i78.NotificationCountRes>>);
+          as _i42.Future<_i4.ApiResponse<_i81.NotificationCountRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i35.NotificationRes>> read(String? id) =>
+  _i42.Future<_i4.ApiResponse<_i35.NotificationRes>> read(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#read, [id]),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i35.NotificationRes>>.value(
+                _i42.Future<_i4.ApiResponse<_i35.NotificationRes>>.value(
                   _FakeApiResponse_13<_i35.NotificationRes>(
                     this,
                     Invocation.method(#read, [id]),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i35.NotificationRes>>);
+          as _i42.Future<_i4.ApiResponse<_i35.NotificationRes>>);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i79.NotificationReadAllRes>> readAll() =>
+  _i42.Future<_i4.ApiResponse<_i82.NotificationReadAllRes>> readAll() =>
       (super.noSuchMethod(
             Invocation.method(#readAll, []),
             returnValue:
-                _i39.Future<_i4.ApiResponse<_i79.NotificationReadAllRes>>.value(
-                  _FakeApiResponse_13<_i79.NotificationReadAllRes>(
+                _i42.Future<_i4.ApiResponse<_i82.NotificationReadAllRes>>.value(
+                  _FakeApiResponse_13<_i82.NotificationReadAllRes>(
                     this,
                     Invocation.method(#readAll, []),
                   ),
                 ),
           )
-          as _i39.Future<_i4.ApiResponse<_i79.NotificationReadAllRes>>);
+          as _i42.Future<_i4.ApiResponse<_i82.NotificationReadAllRes>>);
 }
 
 /// A class which mocks [NotificationService].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockNotificationService extends _i1.Mock
-    implements _i80.NotificationService {
+    implements _i83.NotificationService {
   MockNotificationService() {
     _i1.throwOnMissingStub(this);
   }
@@ -3162,46 +3192,46 @@ class MockNotificationService extends _i1.Mock
           as _i34.ValueListenable<int>);
 
   @override
-  _i39.Future<_i15.PaginationResult<_i35.NotificationRes>> findByFilter(
-    _i77.NotificationFilterReq? params,
+  _i42.Future<_i15.PaginationResult<_i35.NotificationRes>> findByFilter(
+    _i80.NotificationFilterReq? params,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<_i15.PaginationResult<_i35.NotificationRes>>.value(
+                _i42.Future<_i15.PaginationResult<_i35.NotificationRes>>.value(
                   _FakePaginationResult_25<_i35.NotificationRes>(
                     this,
                     Invocation.method(#findByFilter, [params]),
                   ),
                 ),
           )
-          as _i39.Future<_i15.PaginationResult<_i35.NotificationRes>>);
+          as _i42.Future<_i15.PaginationResult<_i35.NotificationRes>>);
 
   @override
-  _i39.Future<int> findUnreadCount() =>
+  _i42.Future<int> findUnreadCount() =>
       (super.noSuchMethod(
             Invocation.method(#findUnreadCount, []),
-            returnValue: _i39.Future<int>.value(0),
+            returnValue: _i42.Future<int>.value(0),
           )
-          as _i39.Future<int>);
+          as _i42.Future<int>);
 
   @override
-  _i39.Future<_i35.NotificationRes> read(String? id) =>
+  _i42.Future<_i35.NotificationRes> read(String? id) =>
       (super.noSuchMethod(
             Invocation.method(#read, [id]),
-            returnValue: _i39.Future<_i35.NotificationRes>.value(
+            returnValue: _i42.Future<_i35.NotificationRes>.value(
               _FakeNotificationRes_45(this, Invocation.method(#read, [id])),
             ),
           )
-          as _i39.Future<_i35.NotificationRes>);
+          as _i42.Future<_i35.NotificationRes>);
 
   @override
-  _i39.Future<int> readAll() =>
+  _i42.Future<int> readAll() =>
       (super.noSuchMethod(
             Invocation.method(#readAll, []),
-            returnValue: _i39.Future<int>.value(0),
+            returnValue: _i42.Future<int>.value(0),
           )
-          as _i39.Future<int>);
+          as _i42.Future<int>);
 }
 
 /// A class which mocks [ConsentRepository].
@@ -3221,12 +3251,12 @@ class MockConsentRepository extends _i1.Mock implements _i36.ConsentRepository {
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i15.PaginationResult<_i38.ConsentRes>>>
-  findByFilter(_i81.ConsentFilterReq? params) =>
+  _i42.Future<_i4.ApiResponse<_i15.PaginationResult<_i38.ConsentRes>>>
+  findByFilter(_i84.ConsentFilterReq? params) =>
       (super.noSuchMethod(
             Invocation.method(#findByFilter, [params]),
             returnValue:
-                _i39.Future<
+                _i42.Future<
                   _i4.ApiResponse<_i15.PaginationResult<_i38.ConsentRes>>
                 >.value(
                   _FakeApiResponse_13<_i15.PaginationResult<_i38.ConsentRes>>(
@@ -3235,24 +3265,24 @@ class MockConsentRepository extends _i1.Mock implements _i36.ConsentRepository {
                   ),
                 ),
           )
-          as _i39.Future<
+          as _i42.Future<
             _i4.ApiResponse<_i15.PaginationResult<_i38.ConsentRes>>
           >);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i38.ConsentRes>> create(
-    _i82.ConsentCreateReq? data,
+  _i42.Future<_i4.ApiResponse<_i38.ConsentRes>> create(
+    _i85.ConsentCreateReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<_i4.ApiResponse<_i38.ConsentRes>>.value(
+            returnValue: _i42.Future<_i4.ApiResponse<_i38.ConsentRes>>.value(
               _FakeApiResponse_13<_i38.ConsentRes>(
                 this,
                 Invocation.method(#create, [data]),
               ),
             ),
           )
-          as _i39.Future<_i4.ApiResponse<_i38.ConsentRes>>);
+          as _i42.Future<_i4.ApiResponse<_i38.ConsentRes>>);
 }
 
 /// A class which mocks [ConsentRepositoryLocal].
@@ -3281,19 +3311,19 @@ class MockConsentRepositoryLocal extends _i1.Mock
           as String?);
 
   @override
-  _i39.Future<void> updateLocation(String? userId, String? policyVersion) =>
+  _i42.Future<void> updateLocation(String? userId, String? policyVersion) =>
       (super.noSuchMethod(
             Invocation.method(#updateLocation, [userId, policyVersion]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
 /// A class which mocks [ConsentService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockConsentService extends _i1.Mock implements _i83.ConsentService {
+class MockConsentService extends _i1.Mock implements _i86.ConsentService {
   MockConsentService() {
     _i1.throwOnMissingStub(this);
   }
@@ -3332,28 +3362,28 @@ class MockConsentService extends _i1.Mock implements _i83.ConsentService {
           as _i13.SessionService);
 
   @override
-  _i39.Future<bool> check() =>
+  _i42.Future<bool> check() =>
       (super.noSuchMethod(
             Invocation.method(#check, []),
-            returnValue: _i39.Future<bool>.value(false),
+            returnValue: _i42.Future<bool>.value(false),
           )
-          as _i39.Future<bool>);
+          as _i42.Future<bool>);
 
   @override
-  _i39.Future<_i38.ConsentRes> accept() =>
+  _i42.Future<_i38.ConsentRes> accept() =>
       (super.noSuchMethod(
             Invocation.method(#accept, []),
-            returnValue: _i39.Future<_i38.ConsentRes>.value(
+            returnValue: _i42.Future<_i38.ConsentRes>.value(
               _FakeConsentRes_48(this, Invocation.method(#accept, [])),
             ),
           )
-          as _i39.Future<_i38.ConsentRes>);
+          as _i42.Future<_i38.ConsentRes>);
 }
 
 /// A class which mocks [DeviceRepository].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDeviceRepository extends _i1.Mock implements _i84.DeviceRepository {
+class MockDeviceRepository extends _i1.Mock implements _i87.DeviceRepository {
   MockDeviceRepository() {
     _i1.throwOnMissingStub(this);
   }
@@ -3367,51 +3397,181 @@ class MockDeviceRepository extends _i1.Mock implements _i84.DeviceRepository {
           as _i2.Dio);
 
   @override
-  _i39.Future<_i4.ApiResponse<_i85.DeviceRes>> create(
-    _i86.DeviceCreateReq? data,
+  _i42.Future<_i4.ApiResponse<_i88.DeviceRes>> create(
+    _i89.DeviceCreateReq? data,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#create, [data]),
-            returnValue: _i39.Future<_i4.ApiResponse<_i85.DeviceRes>>.value(
-              _FakeApiResponse_13<_i85.DeviceRes>(
+            returnValue: _i42.Future<_i4.ApiResponse<_i88.DeviceRes>>.value(
+              _FakeApiResponse_13<_i88.DeviceRes>(
                 this,
                 Invocation.method(#create, [data]),
               ),
             ),
           )
-          as _i39.Future<_i4.ApiResponse<_i85.DeviceRes>>);
+          as _i42.Future<_i4.ApiResponse<_i88.DeviceRes>>);
 
   @override
-  _i39.Future<void> unregister(_i87.DeviceUnregisterReq? data) =>
+  _i42.Future<void> unregister(_i90.DeviceUnregisterReq? data) =>
       (super.noSuchMethod(
             Invocation.method(#unregister, [data]),
-            returnValue: _i39.Future<void>.value(),
-            returnValueForMissingStub: _i39.Future<void>.value(),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
           )
-          as _i39.Future<void>);
+          as _i42.Future<void>);
 }
 
-/// A class which mocks [PushTokenSource].
+/// A class which mocks [PayslipRepository].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPushTokenSource extends _i1.Mock implements _i88.PushTokenSource {
-  MockPushTokenSource() {
+class MockPayslipRepository extends _i1.Mock implements _i39.PayslipRepository {
+  MockPayslipRepository() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i39.Stream<String> get onTokenRefresh =>
+  _i2.Dio get dio =>
       (super.noSuchMethod(
-            Invocation.getter(#onTokenRefresh),
-            returnValue: _i39.Stream<String>.empty(),
+            Invocation.getter(#dio),
+            returnValue: _FakeDio_5(this, Invocation.getter(#dio)),
           )
-          as _i39.Stream<String>);
+          as _i2.Dio);
 
   @override
-  _i39.Future<String?> currentToken() =>
+  _i42.Future<_i4.ApiResponse<_i15.PaginationResult<_i91.PayslipRes>>>
+  findByFilter(_i92.PayslipFilterReq? params) =>
       (super.noSuchMethod(
-            Invocation.method(#currentToken, []),
-            returnValue: _i39.Future<String?>.value(),
+            Invocation.method(#findByFilter, [params]),
+            returnValue:
+                _i42.Future<
+                  _i4.ApiResponse<_i15.PaginationResult<_i91.PayslipRes>>
+                >.value(
+                  _FakeApiResponse_13<_i15.PaginationResult<_i91.PayslipRes>>(
+                    this,
+                    Invocation.method(#findByFilter, [params]),
+                  ),
+                ),
           )
-          as _i39.Future<String?>);
+          as _i42.Future<
+            _i4.ApiResponse<_i15.PaginationResult<_i91.PayslipRes>>
+          >);
+
+  @override
+  _i42.Future<_i4.ApiResponse<_i41.PayslipDetailRes>> findByID(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#findByID, [id]),
+            returnValue:
+                _i42.Future<_i4.ApiResponse<_i41.PayslipDetailRes>>.value(
+                  _FakeApiResponse_13<_i41.PayslipDetailRes>(
+                    this,
+                    Invocation.method(#findByID, [id]),
+                  ),
+                ),
+          )
+          as _i42.Future<_i4.ApiResponse<_i41.PayslipDetailRes>>);
+
+  @override
+  _i42.Future<_i59.Uint8List> download(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#download, [id]),
+            returnValue: _i42.Future<_i59.Uint8List>.value(_i59.Uint8List(0)),
+          )
+          as _i42.Future<_i59.Uint8List>);
+}
+
+/// A class which mocks [PayslipService].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockPayslipService extends _i1.Mock implements _i93.PayslipService {
+  MockPayslipService() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i39.PayslipRepository get repository =>
+      (super.noSuchMethod(
+            Invocation.getter(#repository),
+            returnValue: _FakePayslipRepository_49(
+              this,
+              Invocation.getter(#repository),
+            ),
+          )
+          as _i39.PayslipRepository);
+
+  @override
+  _i40.DocumentSharer get sharer =>
+      (super.noSuchMethod(
+            Invocation.getter(#sharer),
+            returnValue: _FakeDocumentSharer_50(
+              this,
+              Invocation.getter(#sharer),
+            ),
+          )
+          as _i40.DocumentSharer);
+
+  @override
+  _i42.Future<_i15.PaginationResult<_i91.PayslipRes>> findByFilter(
+    _i92.PayslipFilterReq? params,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#findByFilter, [params]),
+            returnValue:
+                _i42.Future<_i15.PaginationResult<_i91.PayslipRes>>.value(
+                  _FakePaginationResult_25<_i91.PayslipRes>(
+                    this,
+                    Invocation.method(#findByFilter, [params]),
+                  ),
+                ),
+          )
+          as _i42.Future<_i15.PaginationResult<_i91.PayslipRes>>);
+
+  @override
+  _i42.Future<_i41.PayslipDetailRes> findByID(String? id) =>
+      (super.noSuchMethod(
+            Invocation.method(#findByID, [id]),
+            returnValue: _i42.Future<_i41.PayslipDetailRes>.value(
+              _FakePayslipDetailRes_51(
+                this,
+                Invocation.method(#findByID, [id]),
+              ),
+            ),
+          )
+          as _i42.Future<_i41.PayslipDetailRes>);
+
+  @override
+  _i42.Future<void> download(String? id, _i94.PayslipDownloadDto? data) =>
+      (super.noSuchMethod(
+            Invocation.method(#download, [id, data]),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
+          )
+          as _i42.Future<void>);
+}
+
+/// A class which mocks [DocumentSharer].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockDocumentSharer extends _i1.Mock implements _i40.DocumentSharer {
+  MockDocumentSharer() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i42.Future<void> share({
+    required _i59.Uint8List? bytes,
+    required String? fileName,
+    required String? mimeType,
+    _i95.Rect? origin,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#share, [], {
+              #bytes: bytes,
+              #fileName: fileName,
+              #mimeType: mimeType,
+              #origin: origin,
+            }),
+            returnValue: _i42.Future<void>.value(),
+            returnValueForMissingStub: _i42.Future<void>.value(),
+          )
+          as _i42.Future<void>);
 }

@@ -45,5 +45,41 @@ void main() {
         expect(AppFormatUtils.weekday(date), isNotEmpty);
       },
     );
+
+    group('rupiah', () {
+      test('given [amounts], when [rupiah], then groups with dots', () {
+        expect(AppFormatUtils.rupiah(0), 'Rp 0');
+        expect(AppFormatUtils.rupiah(999), 'Rp 999');
+        expect(AppFormatUtils.rupiah(1000), 'Rp 1.000');
+        expect(AppFormatUtils.rupiah(12345), 'Rp 12.345');
+        expect(AppFormatUtils.rupiah(123456), 'Rp 123.456');
+        expect(AppFormatUtils.rupiah(1234567), 'Rp 1.234.567');
+        expect(AppFormatUtils.rupiah(1000000000), 'Rp 1.000.000.000');
+      });
+
+      test('given [negative amount], when [rupiah], then leads with minus', () {
+        expect(AppFormatUtils.rupiah(-1234), '-Rp 1.234');
+        expect(AppFormatUtils.rupiah(-5), '-Rp 5');
+      });
+    });
+
+    group('period', () {
+      test('given [yyyy-MM], when [parsePeriod], then first of the month', () {
+        expect(AppFormatUtils.parsePeriod('2026-11'), DateTime(2026, 11));
+        expect(AppFormatUtils.parsePeriod('2026-01'), DateTime(2026));
+      });
+
+      test('given [malformed], when [parsePeriod], then null', () {
+        expect(AppFormatUtils.parsePeriod('2026-13'), isNull);
+        expect(AppFormatUtils.parsePeriod('2026-00'), isNull);
+        expect(AppFormatUtils.parsePeriod('2026-1'), isNull);
+        expect(AppFormatUtils.parsePeriod('November'), isNull);
+      });
+
+      test('given [period], when [period], then month and year or raw', () {
+        expect(AppFormatUtils.period('2026-11'), contains('2026'));
+        expect(AppFormatUtils.period('bad'), 'bad');
+      });
+    });
   });
 }

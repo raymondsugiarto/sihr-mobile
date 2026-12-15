@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hr_mobile/src/core/modules/consent/repository/consent_repository.dart';
 import 'package:hr_mobile/src/core/modules/consent/repository/consent_repository_local.dart';
 import 'package:hr_mobile/src/core/modules/consent/service/consent_service.dart';
+import 'package:hr_mobile/src/core/modules/document/service/document_sharer.dart';
 import 'package:hr_mobile/src/core/modules/location/repository/location_repository.dart';
 import 'package:hr_mobile/src/core/modules/location/service/location_service.dart';
 import 'package:hr_mobile/src/core/modules/push/repository/device_repository.dart';
@@ -29,6 +30,8 @@ import 'package:hr_mobile/src/modules/overtime_rule/repository/overtime_rule_rep
 import 'package:hr_mobile/src/modules/overtime_rule/service/overtime_rule_service.dart';
 import 'package:hr_mobile/src/modules/overtime_summary/repository/overtime_summary_repository.dart';
 import 'package:hr_mobile/src/modules/overtime_summary/service/overtime_summary_service.dart';
+import 'package:hr_mobile/src/modules/payslip/repository/payslip_repository.dart';
+import 'package:hr_mobile/src/modules/payslip/service/payslip_service.dart';
 import 'package:hr_mobile/src/modules/profile/repository/profile_repository.dart';
 import 'package:hr_mobile/src/modules/profile/service/profile_service.dart';
 import 'package:hr_mobile/src/modules/roster/repository/roster_repository.dart';
@@ -72,5 +75,8 @@ import 'package:mockito/annotations.dart';
   ConsentRepositoryLocal,
   ConsentService,
   DeviceRepository,
+  PayslipRepository,
+  PayslipService,
+  DocumentSharer,
 ])
 void main() {}

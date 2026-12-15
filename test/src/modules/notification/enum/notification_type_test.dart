@@ -8,7 +8,7 @@ void main() {
         for (final type in NotificationType.values) {
           expect(NotificationType.fromValue(type.value), type);
         }
-        expect(NotificationType.values, hasLength(14));
+        expect(NotificationType.values, hasLength(15));
       });
 
       test('given [unknown or null], when [fromValue], then returns null', () {

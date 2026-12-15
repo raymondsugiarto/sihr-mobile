@@ -28,6 +28,9 @@ class NotificationTile extends StatelessWidget {
     if (value.startsWith('attendance.')) {
       return Icons.event_available_outlined;
     }
+    if (value.startsWith('payslip.')) {
+      return Icons.receipt_long_outlined;
+    }
     if (value.startsWith('roster.')) {
       return Icons.calendar_month_outlined;
     }

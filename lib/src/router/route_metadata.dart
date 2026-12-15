@@ -25,6 +25,7 @@ const String _leave = 'hr.leave.*';
 const String _overtime = 'hr.overtime.*';
 const String _profile = 'hr.profile.*';
 const String _notification = 'hr.notification.*';
+const String _payslip = 'hr.payslip.*';
 const String _consent = 'hr.consent.*';
 
 const Map<String, AppRouteMeta> appRouteMetadata = {
@@ -105,6 +106,16 @@ const Map<String, AppRouteMeta> appRouteMetadata = {
     path: '/search-notification',
     title: 'notification.search.title',
     permission: _notification,
+  ),
+  'searchPayslip': AppRouteMeta(
+    path: '/search-payslip',
+    title: 'payslip.search.title',
+    permission: _payslip,
+  ),
+  'detailPayslip': AppRouteMeta(
+    path: '/detail-payslip',
+    title: 'payslip.detail.title',
+    permission: _payslip,
   ),
   'createConsent': AppRouteMeta(
     path: '/create-consent',
